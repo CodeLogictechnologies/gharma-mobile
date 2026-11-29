@@ -784,42 +784,46 @@ const ProductDetails = () => {
               )}
             </Animated.View>
 
-            {/* Section title */}
-            <Animated.View style={sectionTitleAnimStyle}>
-              {isLoading || !product ? (
-                <Skeleton
-                  style={{
-                    width: 180,
-                    height: 18,
-                    borderRadius: 4,
-                    alignSelf: "center",
-                    marginVertical: 12,
-                  }}
-                  variant="shimmer"
-                />
-              ) : (
-                <View className="flex-row items-center justify-center my-3">
-                  <Text className="text-base font-bold">
-                    ♥️ Just For You ♥️
-                  </Text>
-                </View>
-              )}
-            </Animated.View>
+            {(isRecommendationPending ||
+              flatRecommendationProduct.length > 0) && (
+              <>
+                <Animated.View style={sectionTitleAnimStyle}>
+                  {isRecommendationPending ? (
+                    <Skeleton
+                      style={{
+                        width: 180,
+                        height: 18,
+                        borderRadius: 4,
+                        alignSelf: "center",
+                        marginVertical: 12,
+                      }}
+                      variant="shimmer"
+                    />
+                  ) : (
+                    <View className="flex-row items-center justify-center my-3">
+                      <Text className="text-base font-bold">
+                        ♥️ Just For You ♥️
+                      </Text>
+                    </View>
+                  )}
+                </Animated.View>
 
-            <Animated.View style={carousel2AnimStyle}>
-              {isLoading || !product ? (
-                <CarouselSkeleton showHeader={false} />
-              ) : (
-                <ProductCarousel
-                  showHeader={false}
-                  data={flatRecommendationProduct}
-                  isLoading={isRecommendationPending}
-                  gap={5}
-                  onAddToCart={(id) => addToCart(id, 1)}
-                  onRemoveAddToCart={(id) => addToCart(id, -1)}
-                />
-              )}
-            </Animated.View>
+                <Animated.View style={carousel2AnimStyle}>
+                  {isRecommendationPending ? (
+                    <CarouselSkeleton showHeader={false} />
+                  ) : (
+                    <ProductCarousel
+                      showHeader={false}
+                      data={flatRecommendationProduct}
+                      isLoading={isRecommendationPending}
+                      gap={5}
+                      onAddToCart={(id) => addToCart(id, 1)}
+                      onRemoveAddToCart={(id) => addToCart(id, -1)}
+                    />
+                  )}
+                </Animated.View>
+              </>
+            )}
 
             <Animated.View style={bannersAnimStyle}>
               {isLoading || !product ? (
@@ -882,7 +886,7 @@ const ProductDetails = () => {
                   router?.navigate("/(app)/cartlist");
                 }}
                 activeOpacity={0.8}
-                className="bg-primary px-6 py-3.5 rounded-xl shadow-sm"
+                className="bg-primary px-6 py-3.5 rounded-md shadow-sm"
               >
                 <Text className="text-white font-inter-bold text-sm">
                   Add To Cart

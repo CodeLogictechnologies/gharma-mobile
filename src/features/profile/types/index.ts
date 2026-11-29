@@ -1,21 +1,22 @@
+export interface UserRole {
+  role_id: string;
+  role_name: string;
+}
+
 export interface UserProfile {
-  username: string;
+  full_name: string;
+  id: string;
+  user_status: "Pending" | "Approve" | "Reject";
   email: string;
-  first_name: string;
-  middle_name: string | null;
-  last_name: string;
-  profile_username: string;
   gender: string;
   phone: string;
-  address: string;
-
-  company_name?: string;
-  tax_number?: string;
-  registration_number?: string;
-  registration_number_image?: string;
-  Pending?: string;
+  address: string | null;
   image: string | null;
-  status: "Pending" | "Active" | "Y" | "N";
+  status: string;
+  company_name: string | null;
+  pan_number: string | null;
+  pan_image: string | null;
+  roles: UserRole[];
 }
 
 export interface UserProfileResponse {

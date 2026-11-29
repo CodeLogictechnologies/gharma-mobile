@@ -288,7 +288,7 @@ const Favourite = () => {
         >
           <TouchableOpacity
             activeOpacity={0.8}
-            className={`bg-primary py-3.5 rounded-xl shadow-sm ${
+            className={`bg-primary py-3.5 rounded-lg shadow-sm ${
               false ? "opacity-70" : ""
             }`}
           >

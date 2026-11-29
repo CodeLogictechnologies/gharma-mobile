@@ -31,7 +31,6 @@ const VerifyOTP = () => {
   const router = useRouter();
   const inputRef = useRef<TextInput>(null);
 
-  
   const {
     control,
     handleSubmit,
@@ -42,7 +41,7 @@ const VerifyOTP = () => {
   });
 
   const { mutate, isPending } = useVerifyOTP();
-  
+
   const onSubmit = (data: VerifyOTPFormData) => {
     console.log("otp", data);
     mutate(data, {
@@ -127,7 +126,7 @@ const VerifyOTP = () => {
           <TouchableOpacity
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
-            className={`bg-primary py-3.5 rounded-xl flex-row justify-center items-center shadow-sm ${
+            className={`bg-primary py-3.5 rounded-lg flex-row justify-center items-center shadow-sm ${
               isPending ? "opacity-70" : ""
             }`}
           >

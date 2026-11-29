@@ -7,16 +7,15 @@ import { useGuestCartStore } from "@/features/cart/store/GuestCartItem";
 import { useGetUserDetails } from "@/features/profile/hooks";
 import { shadeHexColor } from "@/libs/shadeHexColor";
 import { useAuthStore } from "@/store/useAuth";
-import { useNotificationStore } from "@/store/useNotificationStore";
 import { router } from "expo-router";
-import {
-  Bell,
-  ChevronRight,
-  MapPin,
-  ScanQrCode,
-  Search,
-} from "lucide-react-native";
-import React, { useCallback, useMemo, useState } from "react";
+import { ChevronRight, MapPin, ScanQrCode, Search } from "lucide-react-native";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   Image,
   RefreshControl,
@@ -40,6 +39,7 @@ import { useGetCatrgoryList } from "../category/hooks";
 import CategoryTabs from "./components/CategoryTabItem";
 import FloatingCart from "./components/FloatingCart";
 import HomePageBanner from "./components/HomePageBanner";
+import ProfileIncompleteModal from "./components/ProfileIncompleteModal";
 import PromotionSection from "./components/PromotionSection";
 import { PromotionSectionSkeleton } from "./components/skeleton/PromotionSectionSkeleton";
 import {
@@ -57,7 +57,6 @@ const SHADE_AMOUNT = 0.5;
 
 export default function Home() {
   const token = useAuthStore((s) => s.token);
-  const { fcmToken } = useNotificationStore();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<string>("");
@@ -65,6 +64,7 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
   const [successModalVisible, setSuccessModalVisible] = useState(false);
   const [orderResponse, setOrderResponse] = useState<any>(null);
+  const [profilePromptVisible, setProfilePromptVisible] = useState(false);
 
   const address = useActiveAddress();
 
@@ -84,7 +84,15 @@ export default function Home() {
   );
 
   const { data: AddToCArtList, refetch: refetchCart } = useAddtoCartList();
-  const { refetch: refetchUserDetails } = useGetUserDetails();
+  const {
+    data: userDetails,
+    isSuccess: isUserLoaded,
+    refetch: refetchUserDetails,
+  } = useGetUserDetails();
+
+  const hasCompanyName = !!userDetails?.data?.company_name?.trim();
+  const needsProfileCompletion = !!token && isUserLoaded && !hasCompanyName;
+  const hasShownProfilePrompt = useRef(false);
 
   const { data: categoryData, isPending: isCategoryLoading } =
     useGetCatrgoryList();
@@ -239,6 +247,30 @@ export default function Home() {
   const showCategorySection = isCategoryLoading || hasCategories;
   const showBrandSection = isBrandLoading || hasBrands;
 
+  useEffect(() => {
+    if (hasCompanyName) {
+      setProfilePromptVisible(false);
+      return;
+    }
+
+    if (!needsProfileCompletion || hasShownProfilePrompt.current) return;
+
+    const t = setTimeout(() => {
+      hasShownProfilePrompt.current = true;
+      setProfilePromptVisible(true);
+    }, 800);
+    return () => clearTimeout(t);
+  }, [needsProfileCompletion, hasCompanyName]);
+
+  const handleCompleteProfile = useCallback(() => {
+    setProfilePromptVisible(false);
+    router.navigate("/(app)/completeprofile");
+  }, []);
+
+  const handleProfileLater = useCallback(() => {
+    setProfilePromptVisible(false);
+  }, []);
+
   return (
     <View className="flex-1 bg-white">
       <StatusBar barStyle="dark-content" />
@@ -271,12 +303,12 @@ export default function Home() {
               </Text>
             </TouchableOpacity>
           </View>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             activeOpacity={0.7}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <Bell size={22} color="#1f2937" />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </Animated.View>
 
         <View className="p-4 pb-1 flex-row items-center gap-2">
@@ -610,6 +642,11 @@ export default function Home() {
         visible={successModalVisible}
         onClose={() => setSuccessModalVisible(false)}
         orderData={orderResponse}
+      />
+      <ProfileIncompleteModal
+        visible={profilePromptVisible}
+        onComplete={handleCompleteProfile}
+        onLater={handleProfileLater}
       />
     </View>
   );

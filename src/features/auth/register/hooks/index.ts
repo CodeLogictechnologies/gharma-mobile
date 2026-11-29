@@ -1,72 +1,69 @@
+import { syncAndClearGuestAddress } from "@/features/address/libs";
+import { syncAndClearGuestCart } from "@/features/cart/libs/syncGuestCart";
+import { queryClient } from "@/libs/query";
 import { request } from "@/services/api/client";
-import { goToHome } from "@/libs/router";
 import { useAuthStore } from "@/store/useAuth";
 import { useMutation } from "@tanstack/react-query";
+import { router } from "expo-router";
 import { useToast } from "heroui-native";
-import { RetailerFormData, WholesalerFormData } from "../Register";
+import type { RetailerFormData, WholesalerFormData } from "../Register";
 import { RetailerRegisterResponse } from "../types";
+
+const toBool = (value: unknown, fallback = true): boolean => {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value === 1;
+  if (typeof value === "string") {
+    const v = value.toLowerCase();
+    return v === "true" || v === "1";
+  }
+  return fallback;
+};
+
+const finishAuth = async (res: RetailerRegisterResponse, roleName: string) => {
+  if (!res?.token) {
+    router.replace("/(auth)/login");
+    return;
+  }
+
+  const { logIn, setRoleId, setSelectedRole } = useAuthStore.getState();
+
+  logIn(res.token, res.token_type ?? "", toBool(res.isProfileComplete));
+  const role = res.roles?.[0];
+  if (role) {
+    setRoleId(role.roleid);
+    setSelectedRole(role.rolename);
+  } else {
+    setSelectedRole(roleName);
+  }
+
+  await Promise.race([
+    Promise.allSettled([syncAndClearGuestAddress(), syncAndClearGuestCart()]),
+    new Promise((resolve) => setTimeout(resolve, 8000)),
+  ]);
+
+  queryClient.invalidateQueries({ queryKey: ["addresses"] });
+
+  router.replace("/(app)/(tabs)/(home)");
+};
 
 export const useRetailerRegister = () => {
   const { toast } = useToast();
-  const logIn = useAuthStore((state) => state.logIn);
 
   return useMutation({
-    mutationFn: async (data: RetailerFormData) => {
-      const formData = new FormData();
-
-      Object.keys(data).forEach((key) => {
-        const value = data[key as keyof RetailerFormData];
-        if (key !== "image" && value !== undefined && value !== null) {
-          formData.append(key, value as string);
-        }
-      });
-
-      if (data.image) {
-        const uri = data.image;
-        const fileName = uri.split("/").pop();
-        const match = /\.(\w+)$/.exec(fileName || "");
-        const type = match ? `image/${match[1]}` : `image/jpeg`;
-
-        // @ts-ignore - Required structure for RN FormData
-        formData.append("image", {
-          uri,
-          name: fileName || "upload.jpg",
-          type,
-        });
-      }
-
-      return await request<RetailerRegisterResponse>({
-        url: `/retailer/register`,
+    mutationFn: (body: RetailerFormData) =>
+      request<RetailerRegisterResponse>({
+        url: "/retailer/register",
         method: "POST",
-        data: formData,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-    },
-    onSuccess: (res) => {
-      console.log("res", res);
-      if (res.token) {
-         // @ts-ignore - Required structure for RN FormData
-        logIn(res.token);
-        goToHome();
-        toast.show({
-          variant: "success",
-          label: "Success",
-          description: res?.message,
-        });
-      }
-    },
+        data: body,
+      }),
+    onSuccess: (res) => finishAuth(res, "Retailer"),
     onError: (error: any) => {
       toast.show({
         variant: "danger",
-        label: "Error",
+        label: "Registration Failed",
         description: error.response?.data?.message ?? error.message,
       });
-      console.error(
-        "Registration Error:",
-        error.response?.data?.message ?? error.message,
-      );
     },
   });
 };
@@ -74,66 +71,20 @@ export const useRetailerRegister = () => {
 export const useWholesalerRegister = () => {
   const { toast } = useToast();
 
-  const logIn = useAuthStore((state) => state.logIn);
-
   return useMutation({
-    mutationFn: async (data: WholesalerFormData) => {
-      const formData = new FormData();
-
-      Object.keys(data).forEach((key) => {
-        const value = data[key as keyof WholesalerFormData];
-        if (key !== "image" && value !== undefined && value !== null) {
-          formData.append(key, value as string);
-        }
-      });
-
-      if (data.image) {
-        const uri = data.image;
-        const fileName = uri.split("/").pop();
-        const match = /\.(\w+)$/.exec(fileName || "");
-        const type = match ? `image/${match[1]}` : `image/jpeg`;
-
-        // @ts-ignore - Required structure for RN FormData
-        formData.append("image", {
-          uri,
-          name: fileName || "upload.jpg",
-          type,
-        });
-      }
-
-      return await request<RetailerRegisterResponse>({
-        url: `/wholesaler/register`,
+    mutationFn: (body: WholesalerFormData) =>
+      request<RetailerRegisterResponse>({
+        url: "/wholesaler/register",
         method: "POST",
-        data: formData,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-    },
-    onSuccess: (res) => {
-      console.log("res", res);
-      if (res.token) {
-         // @ts-ignore - Required structure for RN FormData
-        logIn(res.token);
-        goToHome();
-        toast.show({
-          variant: "success",
-          label: "Success",
-          description: res?.message,
-        });
-      }
-    },
+        data: body,
+      }),
+    onSuccess: (res) => finishAuth(res, "Wholesaler"),
     onError: (error: any) => {
       toast.show({
         variant: "danger",
-        label: "Login Failed",
+        label: "Registration Failed",
         description: error.response?.data?.message ?? error.message,
       });
-      console.error(
-        "Registration Error:",
-        error.response?.data?.message ?? error.message,
-      );
     },
   });
 };
-

@@ -144,7 +144,7 @@ const EmptyState = ({
       <TouchableOpacity
         onPress={action.onPress}
         activeOpacity={0.8}
-        className="mt-6 bg-primary px-8 py-3 rounded-xl shadow-sm"
+        className="mt-6 bg-primary px-8 py-3 rounded-md shadow-sm"
       >
         <Text className="text-white font-inter-bold text-sm">
           {action.label}
@@ -358,7 +358,7 @@ const Order = () => {
         <StatusBar barStyle="dark-content" />
         <Header />
         <SearchBar />
-        <TabList />
+        {/* <TabList /> */}
         <FlatList
           data={[]}
           renderItem={() => null}
@@ -383,7 +383,7 @@ const Order = () => {
         data={flatData}
         renderItem={renderItem}
         keyExtractor={keyExtractor}
-        ListHeaderComponent={<TabList />}
+        // ListHeaderComponent={<TabList />}
         ListFooterComponent={
           isFetchingNextPage ? (
             <View className="py-4 items-center">

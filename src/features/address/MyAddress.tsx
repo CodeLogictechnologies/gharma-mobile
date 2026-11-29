@@ -306,7 +306,7 @@ export default function MyAddress() {
 
         <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-5 pt-4 pb-8">
           <TouchableOpacity
-            className="flex-row items-center justify-center gap-2 bg-primary py-3.5 rounded-xl shadow-sm"
+            className="flex-row items-center justify-center gap-2 bg-primary py-3.5 rounded-lg shadow-sm"
             activeOpacity={0.8}
             onPress={() => router.push("/address")}
           >
@@ -338,7 +338,6 @@ export default function MyAddress() {
               </Text>
             </View>
 
-      
             <View className="flex-row border-t border-gray-100">
               <TouchableOpacity
                 onPress={() => setDeleteTarget(null)}

@@ -1,91 +1,156 @@
+import {
+  FormDocumentImagePicker,
+  FormProfileImagePicker,
+} from "@/components/common/FormImagePicker";
 import FormInput from "@/components/common/FormInput";
 import { useProfileUpdate } from "@/features/profile/hooks";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Camera, ChevronLeft, User } from "lucide-react-native";
-import React, { useState } from "react";
-import { Controller, Resolver, useForm } from "react-hook-form";
-import {
-  ActivityIndicator,
-  Image,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { ChevronLeft } from "lucide-react-native";
+import React from "react";
+import { Controller, useForm } from "react-hook-form";
+import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as yup from "yup";
 
+const GENDERS = ["male", "female", "other"] as const;
+type Gender = (typeof GENDERS)[number];
+
 const ProfileUpdateSchema = yup.object({
-  username: yup.string().required("Username is required."),
-  first_name: yup.string().required("First name is required."),
-  middle_name: yup.string().optional(),
-  last_name: yup.string().required("Last name is required."),
-  gender: yup.string().required("Gender is required."),
-  address: yup.string().required("Address is required."),
+  full_name: yup
+    .string()
+    .trim()
+    .min(2, "Name is too short.")
+    .required("Full name is required."),
+  gender: yup
+    .string()
+    .oneOf([...GENDERS], "Select a valid gender.")
+    .required("Gender is required."),
   phone: yup
     .string()
-    .required("Phone number is required.")
+    .required("Mobile number is required.")
     .matches(/^[0-9]{10}$/, "Must be a valid 10-digit number."),
-  image: yup.string().nullable().optional(),
+  image: yup.string().ensure(),
+
+  // Business details (optional here; retailers may not have them)
+  company_name: yup.string().trim().ensure(),
+  pan_number: yup.string().trim().ensure(),
+  pan_image: yup.string().ensure(),
 });
 
 export type ProfileUpdateFormData = yup.InferType<typeof ProfileUpdateSchema>;
 
-const GENDER_OPTIONS = [
-  { label: "Male", value: "male" },
-  { label: "Female", value: "female" },
-  { label: "Other", value: "other" },
-];
+// Expo Router params can be string | string[] | undefined
+const param = (v: string | string[] | undefined) =>
+  (Array.isArray(v) ? v[0] : v) ?? "";
+
+const SectionDivider = ({ label }: { label: string }) => (
+  <View className="flex-row items-center gap-2 my-4">
+    <View className="flex-1 h-px bg-gray-100" />
+    <Text className="text-[11px] font-medium text-gray-400 uppercase tracking-widest">
+      {label}
+    </Text>
+    <View className="flex-1 h-px bg-gray-100" />
+  </View>
+);
+
+// Move this to @/components/common/FormGenderPicker and reuse in Register too
+const GenderPicker = ({
+  value,
+  onChange,
+  error,
+}: {
+  value: string;
+  onChange: (v: Gender) => void;
+  error?: string;
+}) => (
+  <View className="mb-4">
+    <View className="flex-row items-center mb-1.5">
+      <Text className="text-xs font-bold text-gray-700 tracking-wider">
+        Gender
+      </Text>
+      <Text className="text-red-500 font-bold ml-1">*</Text>
+    </View>
+    <View className="flex-row gap-2" accessibilityRole="radiogroup">
+      {GENDERS.map((opt) => {
+        const selected = value === opt;
+        return (
+          <TouchableOpacity
+            key={opt}
+            onPress={() => onChange(opt)}
+            activeOpacity={0.7}
+            accessibilityRole="radio"
+            accessibilityState={{ selected }}
+            className={`flex-1 py-2.5 rounded-md border ${
+              selected
+                ? "bg-primary border-primary"
+                : "border-gray-200 bg-white"
+            }`}
+          >
+            <Text
+              className={`text-center text-sm capitalize ${
+                selected ? "text-white font-medium" : "text-gray-500"
+              }`}
+            >
+              {opt}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+    {!!error && <Text className="text-red-500 text-xs mt-1">{error}</Text>}
+  </View>
+);
 
 const ProfileUpdate = () => {
-  const params = useLocalSearchParams();
+  const params = useLocalSearchParams<{
+    full_name?: string;
+    gender?: string;
+    phone?: string;
+    image?: string;
+    company_name?: string;
+    pan_number?: string;
+    pan_image?: string;
+  }>();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   const {
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<ProfileUpdateFormData>({
-    resolver: yupResolver(
-      ProfileUpdateSchema,
-    ) as Resolver<ProfileUpdateFormData>,
+    resolver: yupResolver(ProfileUpdateSchema) as any,
     defaultValues: {
-      username: String(params.username || ""),
-      first_name: String(params.first_name || ""),
-      middle_name: String(params.middle_name || ""),
-      last_name: String(params.last_name || ""),
-      gender: String(params.gender || ""),
-      address: String(params.address || ""),
-      phone: String(params.phone || ""),
-      image: String(params.image || ""),
+      full_name: param(params.full_name),
+      gender: param(params.gender).toLowerCase() as Gender,
+      phone: param(params.phone),
+      image: param(params.image),
+      company_name: param(params.company_name),
+      pan_number: param(params.pan_number),
+      pan_image: param(params.pan_image),
     },
   });
 
-  const [avatarUri, setAvatarUri] = useState(String(params.image || ""));
-
   const { mutate, isPending } = useProfileUpdate();
 
-  const onSubmit = async (data: ProfileUpdateFormData) => {
-    mutate(data);
-  };
+  const onSubmit = (data: ProfileUpdateFormData) => mutate(data);
 
-  const handlePickImage = () => {
-    // TODO: wire up expo-image-picker, then setAvatarUri(result.uri)
-    // and setValue("image", result.uri)
-  };
+  const saveDisabled = isPending || !isDirty;
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      className="flex-1 bg-white"
-    >
-      <View className="flex-row items-center px-4 border-b border-slate-100">
+    <View className="flex-1 bg-white">
+      <View
+        // style={{ paddingTop: insets.top }}
+        className="flex-row items-center px-4 pb-3 border-b border-slate-100"
+      >
         <TouchableOpacity
           onPress={() => router.back()}
           activeOpacity={0.7}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
           className="w-8 h-8 items-center justify-center"
         >
           <ChevronLeft color="#1f2937" size={22} strokeWidth={2.5} />
@@ -95,128 +160,47 @@ const ProfileUpdate = () => {
         </Text>
       </View>
 
-      <ScrollView
+      <KeyboardAwareScrollView
+        bottomOffset={100}
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View className="items-center pt-6 pb-2">
-          <View className="relative">
-            <View className="w-24 h-24 rounded-full bg-slate-100 items-center justify-center overflow-hidden">
-              {avatarUri ? (
-                <Image
-                  source={{ uri: avatarUri }}
-                  className="w-full h-full"
-                  resizeMode="cover"
-                />
-              ) : (
-                <User size={40} color="#94a3b8" strokeWidth={1.5} />
-              )}
-            </View>
-            <TouchableOpacity
-              onPress={handlePickImage}
-              activeOpacity={0.8}
-              className="absolute bottom-0 right-0 bg-primary w-7 h-7 rounded-full items-center justify-center border-2 border-white"
-            >
-              <Camera color="white" size={13} />
-            </TouchableOpacity>
+        <View className="px-6 pt-6 pb-10">
+          <View className="items-center mb-2">
+            <FormProfileImagePicker
+              control={control}
+              name="image"
+              label="Change Photo"
+            />
           </View>
-          <TouchableOpacity
-            onPress={handlePickImage}
-            activeOpacity={0.7}
-            className="mt-2"
-          >
-            <Text className="text-xs font-inter-semibold text-primary">
-              {avatarUri ? "Change Photo" : "Add Photo"}
-            </Text>
-          </TouchableOpacity>
-        </View>
 
-        <View className="px-6 pt-4 pb-10">
+          <SectionDivider label="Personal info" />
+
           <FormInput
             control={control}
-            name="username"
-            label="User Name"
-            errorMessage={errors.username?.message}
-            placeholder="john_doe"
-            autoCapitalize="none"
+            name="full_name"
+            label="Full Name"
+            errorMessage={errors.full_name?.message}
+            placeholder="John Doe"
+            autoCapitalize="words"
+            autoComplete="name"
+            textContentType="name"
+            returnKeyType="next"
             required
           />
 
-          <View className="flex-row gap-4">
-            <View className="flex-1">
-              <FormInput
-                control={control}
-                name="first_name"
-                label="First Name"
-                errorMessage={errors.first_name?.message}
-                placeholder="John"
-                required
-              />
-            </View>
-            <View className="flex-1">
-              <FormInput
-                control={control}
-                name="last_name"
-                label="Last Name"
-                errorMessage={errors.last_name?.message}
-                placeholder="Doe"
-              />
-            </View>
-          </View>
-
-          <FormInput
+          <Controller
             control={control}
-            name="middle_name"
-            label="Middle Name (optional)"
-            errorMessage={errors.middle_name?.message}
-            placeholder="Kumar"
-          />
-
-          <View className="mb-4">
-            <View className="flex-row items-center mb-1.5">
-              <Text className="text-sm font-semibold text-gray-700">
-                Gender
-              </Text>
-              <Text className="text-red-500 font-bold ml-1">*</Text>
-            </View> 
-            <Controller
-              control={control}
-              name="gender"
-              render={({ field: { value, onChange } }) => (
-                <View className="flex-row gap-2">
-                  {GENDER_OPTIONS.map((opt) => {
-                    const isSelected = value === opt.value;
-                    return (
-                      <TouchableOpacity
-                        key={opt.value}
-                        onPress={() => onChange(opt.value)}
-                        activeOpacity={0.7}
-                        className={`flex-1 py-2.5 rounded-lg border items-center ${
-                          isSelected
-                            ? "bg-primary-tint border-primary"
-                            : "bg-white border-slate-200"
-                        }`}
-                      >
-                        <Text
-                          className={`text-sm font-inter-semibold ${
-                            isSelected ? "text-primary-dark" : "text-slate-600"
-                          }`}
-                        >
-                          {opt.label}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
-              )}
-            />
-            {errors.gender?.message && (
-              <Text className="text-xs text-red-500 mt-1">
-                {errors.gender.message}
-              </Text>
+            name="gender"
+            render={({ field: { value, onChange } }) => (
+              <GenderPicker
+                value={value}
+                onChange={onChange}
+                error={errors.gender?.message}
+              />
             )}
-          </View>
+          />
 
           <FormInput
             control={control}
@@ -227,39 +211,73 @@ const ProfileUpdate = () => {
             keyboardType="phone-pad"
             placeholder="9800000000"
             maxLength={10}
+            autoComplete="tel"
+            textContentType="telephoneNumber"
             required
+          />
+
+          <SectionDivider label="Business details" />
+
+          <FormInput
+            control={control}
+            name="company_name"
+            label="Company Name"
+            errorMessage={errors.company_name?.message}
+            placeholder="Your company name"
+            autoCapitalize="words"
+            returnKeyType="next"
           />
 
           <FormInput
             control={control}
-            name="address"
-            label="Address"
-            errorMessage={errors.address?.message}
-            placeholder="Kathmandu, Nepal"
-            required
+            name="pan_number"
+            label="PAN Number"
+            errorMessage={errors.pan_number?.message}
+            placeholder="PAN number"
+            keyboardType="number-pad"
           />
-        </View>
-      </ScrollView>
 
-      <View className="px-6 pb-6 pt-3 bg-white border-t border-slate-100">
+          <View>
+            <Text className="text-xs font-bold text-gray-700 tracking-wider mb-1.5">
+              PAN Image
+            </Text>
+            <FormDocumentImagePicker
+              control={control}
+              name="pan_image"
+              label="PAN Card"
+              placeholder="Upload PAN card"
+            />
+            {!!errors.pan_image?.message && (
+              <Text className="text-red-500 text-xs mt-1">
+                {errors.pan_image.message}
+              </Text>
+            )}
+          </View>
+        </View>
+      </KeyboardAwareScrollView>
+
+      {/* Sticky footer */}
+      <View
+        style={{ paddingBottom: Math.max(insets.bottom, 16) }}
+        className="px-6 pt-3 bg-white border-t border-slate-100"
+      >
         <TouchableOpacity
           onPress={handleSubmit(onSubmit)}
-          disabled={isPending}
+          disabled={saveDisabled}
           activeOpacity={0.85}
-          className={`py-3.5 rounded-xl bg-primary ${
-            isPending ? "opacity-70" : ""
+          accessibilityRole="button"
+          accessibilityState={{ disabled: saveDisabled, busy: isPending }}
+          className={`bg-primary py-3.5 rounded-xl flex-row items-center justify-center ${
+            saveDisabled ? "opacity-50" : ""
           }`}
         >
-          {isPending ? (
-            <ActivityIndicator color="white" />
-          ) : (
-            <Text className="text-white text-center font-inter-bold text-base">
-              Save Changes
-            </Text>
-          )}
+          {isPending && <ActivityIndicator color="white" className="mr-2" />}
+          <Text className="text-white font-inter-bold text-base">
+            {isPending ? "Saving..." : "Save Changes"}
+          </Text>
         </TouchableOpacity>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 

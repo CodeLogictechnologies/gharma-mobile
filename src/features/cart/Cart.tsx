@@ -13,6 +13,7 @@ import {
   Minus,
   Plus,
   Tag,
+  Trash2,
 } from "lucide-react-native";
 import React, { useMemo, useRef, useState } from "react";
 import {
@@ -31,7 +32,7 @@ import CashIcon from "~/assets/images/icon/CashIcon";
 import KhaltiIcon from "~/assets/images/icon/KhaltiIcon";
 import EsewaPayment, { EsewaPaymentHandle } from "./components/Esewa";
 import { PromoCodeSheet } from "./components/PromoCodeSheet";
-import { useAddtoCart } from "./hooks";
+import { useAddtoCart, useDeleteAddtoCart } from "./hooks";
 import { CartItem, Coupon } from "./types";
 
 interface CartProps {
@@ -67,6 +68,8 @@ const Cart = ({
   const { addItem, removeItem } = useGuestCartStore();
 
   const { mutate: addToCart, flushPendingCart } = useAddtoCart();
+
+  const { mutate: deleteCartItem } = useDeleteAddtoCart();
 
   const { mutate: checkoutOrder, isPending: isCheckoutOrderPending } =
     useCheckout();
@@ -182,6 +185,17 @@ const Cart = ({
       })),
       ...(appliedCoupon && { coupon_id: appliedCoupon.id }),
     };
+  };
+
+  const handleDelete = (item: (typeof displayItems)[number]) => {
+    if (isLoggedIn) {
+      deleteCartItem(item.variation_id);
+    } else {
+      // guest store only decrements, so remove the full quantity
+      for (let i = 0; i < Number(item.total_quantity); i++) {
+        removeItem(item.variation_id);
+      }
+    }
   };
 
   const handleCheckout = () => {
@@ -413,26 +427,38 @@ const Cart = ({
                         </View>
                       </View>
 
-                      <View className="flex-row items-center rounded-lg overflow-hidden bg-primary">
+                      <View className="items-end gap-2">
                         <TouchableOpacity
-                          onPress={() => handleRemove(item.variation_id)}
+                          onPress={() => handleDelete(item)}
                           activeOpacity={0.7}
-                          hitSlop={{ top: 8, bottom: 8, left: 4, right: 0 }}
-                          className="w-8 h-8 items-center justify-center"
+                          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Remove ${item.title} from cart`}
                         >
-                          <Minus size={14} color="white" strokeWidth={3} />
+                          <Trash2 size={16} color="#EF4444" strokeWidth={2} />
                         </TouchableOpacity>
-                        <Text className="max-w-10 min-w-6 text-center font-inter-bold text-xs text-white">
-                          {item.total_quantity}
-                        </Text>
-                        <TouchableOpacity
-                          onPress={() => handleAdd(item.variation_id)}
-                          activeOpacity={0.7}
-                          hitSlop={{ top: 8, bottom: 8, left: 0, right: 4 }}
-                          className="w-8 h-8 items-center justify-center"
-                        >
-                          <Plus size={14} color="white" strokeWidth={3} />
-                        </TouchableOpacity>
+
+                        <View className="flex-row items-center rounded-lg overflow-hidden bg-primary">
+                          <TouchableOpacity
+                            onPress={() => handleRemove(item.variation_id)}
+                            activeOpacity={0.7}
+                            hitSlop={{ top: 8, bottom: 8, left: 4, right: 0 }}
+                            className="w-8 h-8 items-center justify-center"
+                          >
+                            <Minus size={14} color="white" strokeWidth={3} />
+                          </TouchableOpacity>
+                          <Text className="max-w-10 min-w-6 text-center font-inter-bold text-xs text-white">
+                            {item.total_quantity}
+                          </Text>
+                          <TouchableOpacity
+                            onPress={() => handleAdd(item.variation_id)}
+                            activeOpacity={0.7}
+                            hitSlop={{ top: 8, bottom: 8, left: 0, right: 4 }}
+                            className="w-8 h-8 items-center justify-center"
+                          >
+                            <Plus size={14} color="white" strokeWidth={3} />
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     </View>
                   </View>
@@ -567,7 +593,7 @@ const Cart = ({
                       : "Voucher/Code"}
                   </Text>
                   <Text className="text-sm font-semibold text-gray-900">
-                    − {formatPrice(discount)}
+                    {formatPrice(-Math.abs(Number(discount)))}
                   </Text>
                 </View>
 
@@ -609,7 +635,7 @@ const Cart = ({
               onPress={handleCheckout}
               disabled={isCheckoutOrderPending}
               activeOpacity={0.8}
-              className={`bg-primary py-3.5 rounded-xl shadow-sm ${
+              className={`bg-primary py-3.5 rounded-lg shadow-sm ${
                 isCheckoutOrderPending ? "opacity-70" : ""
               }`}
             >
@@ -617,7 +643,7 @@ const Cart = ({
                 <ActivityIndicator color="white" />
               ) : (
                 <Text className="text-white text-center font-inter-bold text-base">
-                  {isLoggedIn ? "Checkout" : "Login to Checkout"}
+                  {isLoggedIn ? "Checkout" : "Sign in to Checkout"}
                 </Text>
               )}
             </TouchableOpacity>

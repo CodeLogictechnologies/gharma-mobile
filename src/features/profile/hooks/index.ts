@@ -1,6 +1,6 @@
-import { request } from "@/services/api/client";
 import { ProfileUpdateFormData } from "@/features/profile/ProfileUpdate";
 import { queryClient } from "@/libs/query";
+import { request } from "@/services/api/client";
 import { useAuthStore } from "@/store/useAuth";
 import { CommonAPIResponse } from "@/types";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -40,26 +40,56 @@ export const useProfileUpdate = () => {
 
   return useMutation({
     mutationFn: async (body: ProfileUpdateFormData) => {
+      const formData = new FormData();
+
+      formData.append("full_name", body.full_name);
+      formData.append("gender", body.gender);
+      formData.append("phone", body.phone);
+      formData.append("company_name", body.company_name ?? "");
+      formData.append("pan_number", body.pan_number ?? "");
+
+      // Profile image
+      if (body.image && body.image.startsWith("file://")) {
+        formData.append("image", {
+          uri: body.image,
+          name: "profile.jpg",
+          type: "image/jpeg",
+        } as any);
+      }
+
+      // PAN image
+      if (body.pan_image && body.pan_image.startsWith("file://")) {
+        formData.append("pan_image", {
+          uri: body.pan_image,
+          name: "pan.jpg",
+          type: "image/jpeg",
+        } as any);
+      }
+
       const res = await request<CommonAPIResponse>({
         url: `/user/update`,
-        method: "PUT",
-        data: body,
+        method: "POST",
+        data: formData,
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
       });
-      console.log("res", res);
+
       return res;
     },
-    onSuccess: (res) => {
-      console.log("login res", res);
 
+    onSuccess: (res) => {
       toast.show({
         variant: "success",
         label: "Success",
         description: res?.message,
       });
-      // router.navigate("/(app)/(tabs)/profile");
 
-      queryClient.invalidateQueries({ queryKey: ["GetUserDetails"] });
+      queryClient.invalidateQueries({
+        queryKey: ["GetUserDetails"],
+      });
     },
+
     onError: (error: any) => {
       toast.show({
         variant: "danger",

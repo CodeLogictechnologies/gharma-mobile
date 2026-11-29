@@ -57,7 +57,7 @@ const ForgotPassword = () => {
       >
         <View className="flex-1 px-6 pt-5 pb-8">
           <Text className="text-3xl font-bold text-center text-gray-800 mb-2">
-            FORGOT PASSWORD
+            Forgot Password
           </Text>
           <Text className="text-center text-gray-500 mb-8">
             Provide your account's email for which you want to reset your
@@ -77,7 +77,7 @@ const ForgotPassword = () => {
           <TouchableOpacity
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
-            className={`bg-primary py-3.5 rounded-xl shadow-sm flex-row justify-center items-center ${isPending ? "opacity-70" : ""}`}
+            className={`bg-primary py-3.5 rounded-lg shadow-sm flex-row justify-center items-center ${isPending ? "opacity-70" : ""}`}
           >
             {isPending && <ActivityIndicator color="white" className="mr-2" />}
             <Text className="text-white font-semibold">Create Account</Text>

@@ -13,5 +13,5 @@ export function formatPrice(amt: number | string): string {
 
   const formatted = rounded.toLocaleString("en-IN");
 
-  return `${isNegative ? "-" : ""}Rs. ${formatted}`;
+  return `Rs. ${isNegative ? "- " : ""}${formatted}`;
 }

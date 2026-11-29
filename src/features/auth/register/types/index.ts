@@ -3,4 +3,5 @@ export interface RetailerRegisterResponse {
   message: string;
   token: string;
   token_type: string;
+  isProfileComplete: boolean;
 }

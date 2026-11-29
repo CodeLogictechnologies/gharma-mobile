@@ -7,6 +7,7 @@ export interface LoginResponse {
   token_type: string;
   refresh_token: string;
   roles: RoleData[];
+  isProfileComplete: boolean;
 }
 
 export interface RoleData {

@@ -1,10 +1,12 @@
 import { router } from "expo-router";
-import { CheckCircle2, Download, FileText, X } from "lucide-react-native";
-import React, { useCallback, useState } from "react";
+import { CheckCircle2, X } from "lucide-react-native";
+// import { Download } from "lucide-react-native";
+import React, { useCallback } from "react";
+// import { useState } from "react";
 import {
-  ActivityIndicator,
-  Alert,
-  Dimensions,
+  // ActivityIndicator,
+  // Alert,
+  // Dimensions,
   Modal,
   StatusBar,
   StyleSheet,
@@ -14,16 +16,16 @@ import {
 } from "react-native";
 // import Pdf from "react-native-pdf";
 import Animated, {
-  FadeIn,
   FadeInDown,
   SlideInUp,
   ZoomIn,
 } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import * as FileSystem from "expo-file-system/legacy";
-import * as Sharing from "expo-sharing";
+// import * as FileSystem from "expo-file-system/legacy";
+// import * as Sharing from "expo-sharing";
 
-const { height, width } = Dimensions.get("window");
+// const { width, height } = Dimensions.get("window");
 
 interface OrderSuccessModalProps {
   visible: boolean;
@@ -45,97 +47,98 @@ const OrderSuccessModal = ({
   onClose,
   orderData,
 }: OrderSuccessModalProps) => {
+  const insets = useSafeAreaInsets();
   const invoice = orderData?.invoice;
-  const [downloading, setDownloading] = useState(false);
-  const [showPdfViewer, setShowPdfViewer] = useState(false);
+  // const [downloading, setDownloading] = useState(false);
+  // const [showPdfViewer, setShowPdfViewer] = useState(false);
 
   const orderId = invoice?.invoicenumber || "";
-  const invoiceUrl = invoice?.storage_url || "";
+  // const invoiceUrl = invoice?.storage_url || "";
 
-  const getDownloadUrl = useCallback(() => {
-    return invoiceUrl.replace(/^http:\/\//, "https://");
-  }, [invoiceUrl]);
+  // const getDownloadUrl = useCallback(() => {
+  //   return invoiceUrl.replace(/^http:\/\//, "https://");
+  // }, [invoiceUrl]);
 
-  const handleDownloadInvoice = useCallback(async () => {
-    if (!invoiceUrl) {
-      Alert.alert("Invoice Not Available", "The invoice URL is not available.");
-      return;
-    }
+  // const handleDownloadInvoice = useCallback(async () => {
+  //   if (!invoiceUrl) {
+  //     Alert.alert("Invoice Not Available", "The invoice URL is not available.");
+  //     return;
+  //   }
+  //
+  //   setDownloading(true);
+  //
+  //   try {
+  //     const downloadUrl = getDownloadUrl();
+  //     const fileName = `invoice-${orderId}.pdf`;
+  //     const fileUri = FileSystem.documentDirectory + fileName;
+  //
+  //     const downloadResult = await FileSystem.downloadAsync(
+  //       downloadUrl,
+  //       fileUri,
+  //     );
+  //
+  //     if (downloadResult.status !== 200) {
+  //       throw new Error(`Server returned status ${downloadResult.status}`);
+  //     }
+  //
+  //     const fileInfo = await FileSystem.getInfoAsync(fileUri);
+  //     if (!fileInfo.exists) {
+  //       throw new Error("Downloaded file not found on device");
+  //     }
+  //     if (fileInfo.size === 0) {
+  //       throw new Error("Downloaded file is empty");
+  //     }
+  //
+  //     let shared = false;
+  //     try {
+  //       if (Sharing && typeof Sharing.isAvailableAsync === "function") {
+  //         const isSharingAvailable = await Sharing.isAvailableAsync();
+  //         if (isSharingAvailable && typeof Sharing.shareAsync === "function") {
+  //           await Sharing.shareAsync(fileUri, {
+  //             mimeType: "application/pdf",
+  //             dialogTitle: `Invoice ${orderId}`,
+  //           });
+  //           shared = true;
+  //         }
+  //       } else if (Sharing && typeof Sharing.shareAsync === "function") {
+  //         await Sharing.shareAsync(fileUri, {
+  //           mimeType: "application/pdf",
+  //           dialogTitle: `Invoice ${orderId}`,
+  //         });
+  //         shared = true;
+  //       }
+  //     } catch (shareError: any) {
+  //       console.log("Sharing failed:", shareError?.message);
+  //     }
+  //
+  //     Alert.alert(
+  //       "Download Complete",
+  //       shared ? `Invoice saved and shared.` : `Invoice saved to device.`,
+  //     );
+  //   } catch (error: any) {
+  //     Alert.alert(
+  //       "Download Failed",
+  //       error?.message || "Failed to download invoice. Please try again.",
+  //     );
+  //   } finally {
+  //     setDownloading(false);
+  //   }
+  // }, [invoiceUrl, orderId, getDownloadUrl]);
 
-    setDownloading(true);
-
-    try {
-      const downloadUrl = getDownloadUrl();
-      const fileName = `invoice-${orderId}.pdf`;
-      const fileUri = FileSystem.documentDirectory + fileName;
-
-      const downloadResult = await FileSystem.downloadAsync(
-        downloadUrl,
-        fileUri,
-      );
-
-      if (downloadResult.status !== 200) {
-        throw new Error(`Server returned status ${downloadResult.status}`);
-      }
-
-      const fileInfo = await FileSystem.getInfoAsync(fileUri);
-      if (!fileInfo.exists) {
-        throw new Error("Downloaded file not found on device");
-      }
-      if (fileInfo.size === 0) {
-        throw new Error("Downloaded file is empty");
-      }
-
-      let shared = false;
-      try {
-        if (Sharing && typeof Sharing.isAvailableAsync === "function") {
-          const isSharingAvailable = await Sharing.isAvailableAsync();
-          if (isSharingAvailable && typeof Sharing.shareAsync === "function") {
-            await Sharing.shareAsync(fileUri, {
-              mimeType: "application/pdf",
-              dialogTitle: `Invoice ${orderId}`,
-            });
-            shared = true;
-          }
-        } else if (Sharing && typeof Sharing.shareAsync === "function") {
-          await Sharing.shareAsync(fileUri, {
-            mimeType: "application/pdf",
-            dialogTitle: `Invoice ${orderId}`,
-          });
-          shared = true;
-        }
-      } catch (shareError: any) {
-        console.log("Sharing failed:", shareError?.message);
-      }
-
-      Alert.alert(
-        "Download Complete",
-        shared ? `Invoice saved and shared.` : `Invoice saved to device.`,
-      );
-    } catch (error: any) {
-      Alert.alert(
-        "Download Failed",
-        error?.message || "Failed to download invoice. Please try again.",
-      );
-    } finally {
-      setDownloading(false);
-    }
-  }, [invoiceUrl, orderId, getDownloadUrl]);
-
-  const handleViewInvoice = useCallback(() => {
-    if (!invoiceUrl) {
-      Alert.alert("Invoice Not Available", "The invoice URL is not available.");
-      return;
-    }
-    setShowPdfViewer(true);
-  }, [invoiceUrl]);
+  // const handleViewInvoice = useCallback(() => {
+  //   if (!invoiceUrl) {
+  //     Alert.alert("Invoice Not Available", "The invoice URL is not available.");
+  //     return;
+  //   }
+  //   setShowPdfViewer(true);
+  // }, [invoiceUrl]);
 
   const handleContinueShopping = useCallback(() => {
     onClose();
     router.replace("/(app)/(tabs)/(home)");
   }, [onClose]);
 
-  const pdfSource = { uri: getDownloadUrl(), cache: true };
+  // const pdfSource = { uri: getDownloadUrl(), cache: true };
 
   return (
     <Modal
@@ -147,7 +150,13 @@ const OrderSuccessModal = ({
     >
       <StatusBar barStyle="light-content" backgroundColor="rgba(0,0,0,0.5)" />
 
-      <View style={styles.overlay}>
+      {/* Floating card: side margins + bottom margin so all corners are rounded */}
+      <View
+        style={[
+          styles.overlay,
+          { paddingBottom: Math.max(insets.bottom, 16) + 8 },
+        ]}
+      >
         <Animated.View
           entering={SlideInUp.duration(400).springify()}
           style={styles.modalContainer}
@@ -182,12 +191,14 @@ const OrderSuccessModal = ({
               your email.
             </Text>
 
-            <Text className="text-base font-inter-semibold text-gray-900 text-center mt-5">
-              Order ID: #{orderId}
-            </Text>
+            {!!orderId && (
+              <Text className="text-base font-inter-semibold text-gray-900 text-center mt-5">
+                Order ID: #{orderId}
+              </Text>
+            )}
           </Animated.View>
 
-          <Animated.View
+          {/* <Animated.View
             entering={FadeIn.delay(500).duration(500)}
             className="px-6 mt-6 gap-3"
           >
@@ -232,14 +243,13 @@ const OrderSuccessModal = ({
                 {downloading ? "Downloading..." : "Download Invoice"}
               </Text>
             </TouchableOpacity>
-          </Animated.View>
+          </Animated.View> */}
 
-          <View className="flex-1" />
-
-          <View className="px-6 pb-6 pt-4">
+          <View className="px-6 pt-8 pb-6">
             <TouchableOpacity
               onPress={handleContinueShopping}
-              className="bg-primary py-3.5 rounded-xl items-center"
+              activeOpacity={0.85}
+              className="bg-primary py-3.5 rounded-lg items-center"
             >
               <Text className="text-white font-inter-bold text-base">
                 Continue Shopping
@@ -249,7 +259,7 @@ const OrderSuccessModal = ({
         </Animated.View>
       </View>
 
-      <Modal
+      {/* <Modal
         visible={showPdfViewer}
         transparent={false}
         animationType="slide"
@@ -277,7 +287,7 @@ const OrderSuccessModal = ({
             </TouchableOpacity>
           </View>
 
-          {/* <Pdf
+          <Pdf
             source={pdfSource}
             style={styles.pdf}
             onLoadComplete={(numberOfPages: number) => {
@@ -294,9 +304,9 @@ const OrderSuccessModal = ({
             onPressLink={(uri: string) => {
               console.log(`Link pressed: ${uri}`);
             }}
-          /> */}
+          />
         </View>
-      </Modal>
+      </Modal> */}
     </Modal>
   );
 };
@@ -305,13 +315,12 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: "rgba(0, 0, 0, 0.5)",
-    justifyContent: "flex-end",
+    justifyContent: "center",
+    paddingHorizontal: 16,
   },
   modalContainer: {
     backgroundColor: "white",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    height: height * 0.7,
+    borderRadius: 24,
     overflow: "hidden",
   },
   closeButton: {
@@ -326,48 +335,48 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  pdfContainer: {
-    flex: 1,
-    backgroundColor: "#000",
-  },
-  pdfHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: "#1a1a1a",
-    paddingTop: 50,
-  },
-  pdfHeaderTitle: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-    flex: 1,
-    textAlign: "center",
-    marginHorizontal: 12,
-  },
-  pdfCloseButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "rgba(255,255,255,0.1)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  pdfDownloadButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "rgba(255,255,255,0.1)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  pdf: {
-    flex: 1,
-    width: width,
-    height: height,
-  },
+  // pdfContainer: {
+  //   flex: 1,
+  //   backgroundColor: "#000",
+  // },
+  // pdfHeader: {
+  //   flexDirection: "row",
+  //   alignItems: "center",
+  //   justifyContent: "space-between",
+  //   paddingHorizontal: 16,
+  //   paddingVertical: 12,
+  //   backgroundColor: "#1a1a1a",
+  //   paddingTop: 50,
+  // },
+  // pdfHeaderTitle: {
+  //   color: "#fff",
+  //   fontSize: 16,
+  //   fontWeight: "600",
+  //   flex: 1,
+  //   textAlign: "center",
+  //   marginHorizontal: 12,
+  // },
+  // pdfCloseButton: {
+  //   width: 40,
+  //   height: 40,
+  //   borderRadius: 20,
+  //   backgroundColor: "rgba(255,255,255,0.1)",
+  //   alignItems: "center",
+  //   justifyContent: "center",
+  // },
+  // pdfDownloadButton: {
+  //   width: 40,
+  //   height: 40,
+  //   borderRadius: 20,
+  //   backgroundColor: "rgba(255,255,255,0.1)",
+  //   alignItems: "center",
+  //   justifyContent: "center",
+  // },
+  // pdf: {
+  //   flex: 1,
+  //   width: width,
+  //   height: height,
+  // },
 });
 
 export default OrderSuccessModal;

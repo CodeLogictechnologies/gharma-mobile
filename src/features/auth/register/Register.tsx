@@ -1,7 +1,4 @@
-import {
-  FormDocumentImagePicker,
-  FormProfileImagePicker,
-} from "@/components/common/FormImagePicker";
+import { FormProfileImagePicker } from "@/components/common/FormImagePicker";
 import FormInput from "@/components/common/FormInput";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useState } from "react";
@@ -14,17 +11,13 @@ import { useRetailerRegister, useWholesalerRegister } from "./hooks";
 type Role = "retailer" | "wholesaler";
 
 const baseSchema = {
-  // full name
-  username: yup.string().required("Username is required."),
-  first_name: yup.string().required("First name is required."),
-  middle_name: yup.string().ensure(),
-  last_name: yup.string().ensure(),
+  full_name: yup.string().required("Full name is required."),
   email: yup.string().email("Invalid email").required("Email is required."),
   phone: yup
     .string()
     .required("Mobile number is required.")
     .matches(/^[0-9]{10}$/, "Must be a valid 10-digit number."),
-  address: yup.string().required("Address is required."),
+
   gender: yup
     .string()
     .oneOf(["male", "female", "other"])
@@ -46,12 +39,12 @@ const retailerSchema = yup.object(baseSchema);
 
 const wholesalerSchema = yup.object({
   ...baseSchema,
-  company_name: yup.string().required("Company name is required"),
-  tax_number: yup.string().required("Tax number is required"),
-  registration_number: yup.string().required("Registration number is required"),
-  registration_number_image: yup.string().ensure(),
-  pan_number: yup.string().ensure(),
-  pan_image: yup.string().ensure(),
+  // company_name: yup.string().required("Company name is required"),
+  // tax_number: yup.string().required("Tax number is required"),
+  // registration_number: yup.string().required("Registration number is required"),
+  // registration_number_image: yup.string().ensure(),
+  // pan_number: yup.string().ensure(),
+  // pan_image: yup.string().ensure(),
 });
 
 export type RetailerFormData = yup.InferType<typeof retailerSchema>;
@@ -59,23 +52,13 @@ export type WholesalerFormData = yup.InferType<typeof wholesalerSchema>;
 type FormData = WholesalerFormData;
 
 const defaultValues: FormData = {
-  username: "",
-  first_name: "",
-  middle_name: "",
-  last_name: "",
+  full_name: "",
   email: "",
   phone: "",
-  address: "",
   gender: "male",
   password: "",
   password_confirmation: "",
   image: "",
-  company_name: "",
-  tax_number: "",
-  registration_number: "",
-  registration_number_image: "",
-  pan_number: "",
-  pan_image: "",
 };
 
 const SectionDivider = ({ label }: { label: string }) => (
@@ -127,7 +110,7 @@ const Register = () => {
     >
       <View className="flex-1 px-5 pt-6 pb-10">
         <Text className="text-[22px] font-medium text-center text-gray-900 mb-5">
-          Create account
+          Create Account
         </Text>
 
         <View className="items-center mb-5">
@@ -170,40 +153,12 @@ const Register = () => {
 
         <SectionDivider label="Personal info" />
 
-        <View className="flex-row gap-2">
-          <View className="flex-1">
-            <FormInput
-              control={control}
-              name="first_name"
-              label="First Name"
-              required
-              errorMessage={errors.first_name?.message}
-            />
-          </View>
-          <View className="flex-1">
-            <FormInput
-              control={control}
-              name="middle_name"
-              label="Middle Name"
-              errorMessage={errors.middle_name?.message}
-            />
-          </View>
-          <View className="flex-1">
-            <FormInput
-              control={control}
-              name="last_name"
-              label="Last Name"
-              errorMessage={errors.last_name?.message}
-            />
-          </View>
-        </View>
-
         <FormInput
           control={control}
-          name="username"
-          label="Username"
+          name="full_name"
+          label="Full Name"
           required
-          errorMessage={errors.username?.message}
+          errorMessage={errors.full_name?.message}
           autoCapitalize="none"
         />
         <FormInput
@@ -224,19 +179,11 @@ const Register = () => {
           keyboardType="phone-pad"
           maxLength={10}
         />
-        <FormInput
-          control={control}
-          name="address"
-          label="Address"
-          required
-          errorMessage={errors.address?.message}
-          placeholder="Kathmandu, Nepal"
-        />
 
         <View className="mb-3">
           <View className="flex-row items-center mb-1.5">
             <Text className="text-xs font-bold text-gray-700 tracking-wider">
-              GENDER
+              Gender
             </Text>
             <Text className="text-red-500 font-bold ml-1">*</Text>
           </View>
@@ -250,7 +197,7 @@ const Register = () => {
                     key={opt}
                     onPress={() => onChange(opt)}
                     activeOpacity={0.7}
-                    className={`flex-1 py-2 rounded-[10px] border ${
+                    className={`flex-1 py-2 rounded-md border ${
                       value === opt
                         ? "bg-primary border-primary"
                         : "border-gray-200 bg-white"
@@ -300,90 +247,16 @@ const Register = () => {
           </View>
         </View>
 
-        {role === "wholesaler" && (
-          <>
-            <SectionDivider label="Business details" />
-
-            <FormInput
-              control={control}
-              name="company_name"
-              label="Company Name"
-              errorMessage={(errors as any).company_name?.message}
-            />
-
-            <View className="flex-row gap-2">
-              <View className="flex-1">
-                <FormInput
-                  control={control}
-                  name="tax_number"
-                  label="Tax Number"
-                  errorMessage={(errors as any).tax_number?.message}
-                />
-              </View>
-              <View className="flex-1">
-                <FormInput
-                  control={control}
-                  name="registration_number"
-                  label="Registration Number"
-                  errorMessage={(errors as any).registration_number?.message}
-                />
-              </View>
-            </View>
-
-            <FormInput
-              control={control}
-              name="pan_number"
-              label="PAN Number (optional)"
-              errorMessage={(errors as any).pan_number?.message}
-            />
-
-            <View className="flex-row gap-2">
-              <View className="flex-1">
-                <Text className="text-xs font-medium text-gray-500 mb-1.5">
-                  Registration image
-                </Text>
-                <FormDocumentImagePicker
-                  control={control}
-                  name="registration_number_image"
-                  label="Registration Certificate"
-                  placeholder="Upload Registration"
-                />
-                {(errors as any).registration_number_image && (
-                  <Text className="text-red-500 text-xs mt-1">
-                    {(errors as any).registration_number_image.message}
-                  </Text>
-                )}
-              </View>
-              <View className="flex-1">
-                <Text className="text-xs font-medium text-gray-500 mb-1.5">
-                  PAN image
-                </Text>
-                <FormDocumentImagePicker
-                  control={control}
-                  name="pan_image"
-                  label="PAN Card"
-                  placeholder="Upload PAN card"
-                />
-                {(errors as any).pan_image && (
-                  <Text className="text-red-500 text-xs mt-1">
-                    {(errors as any).pan_image.message}
-                  </Text>
-                )}
-              </View>
-            </View>
-          </>
-        )}
-
         <TouchableOpacity
           onPress={handleSubmit(onSubmit)}
           disabled={isPending}
-          className={`bg-primary py-3.5 rounded-xl shadow-sm items-center justify-center mt-5 ${
+          className={`bg-primary py-3.5 rounded-lg shadow-sm flex flex-row items-center justify-center mt-5 ${
             isPending ? "opacity-60" : ""
           }`}
         >
           {isPending && <ActivityIndicator color="white" className="mr-2" />}
           <Text className="text-white font-medium text-[15px]">
-            Create account
+            Create Account
           </Text>
         </TouchableOpacity>
       </View>

@@ -99,7 +99,7 @@ const ChangePassword = () => {
           <TouchableOpacity
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
-            className={`bg-primary py-3.5 rounded-xl shadow-sm mb-6 ${
+            className={`bg-primary py-3.5 rounded-lg shadow-sm mb-6 ${
               isPending ? "opacity-70" : ""
             }`}
           >

@@ -20,9 +20,8 @@ import {
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import * as yup from "yup";
-import AppImage from "~/assets/images/app-main.png";
-import FacebookIcon from "~/assets/images/icon/FacebookIcon";
 import GoogleIcon from "~/assets/images/icon/GoogleIcon";
+import AppImage from "~/assets/images/logo-gharma.png";
 import { RoleSelectionSheet } from "./components/RoleSelectionSheet";
 import { useGoogleLogin, useLogin } from "./hooks";
 import { RoleData } from "./types";
@@ -42,9 +41,46 @@ const loginSchema = yup.object({
 
 export type LoginFormData = yup.InferType<typeof loginSchema>;
 
+const HOME_ROUTE: Href = "/(app)/(tabs)/(home)";
+
 const roleRoutes: Record<string, Href> = {
-  Wholesaler: "/(app)/(tabs)/(home)",
-  Retailer: "/(app)/(tabs)/(home)",
+  Wholesaler: HOME_ROUTE,
+  Retailer: HOME_ROUTE,
+};
+
+type PendingLogin = {
+  token: string;
+  refreshToken: string;
+  isProfileComplete: boolean;
+};
+
+// Backend may send true/false, 1/0 or "true"/"1". If missing, default to true
+// so the user is never stuck behind a profile guard.
+const toBool = (value: unknown, fallback = true): boolean => {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value === 1;
+  if (typeof value === "string") {
+    const v = value.toLowerCase();
+    return v === "true" || v === "1";
+  }
+  return fallback;
+};
+
+const parseAuthParams = (url: string) => {
+  const parsed = Linking.parse(url);
+  const q = parsed.queryParams ?? {};
+  const token = q.token as string | undefined;
+  const refreshToken = (q.refresh_token as string) ?? "";
+  const rolesRaw = q.roles as string | undefined;
+  let roles: RoleData[] | undefined;
+  try {
+    roles = rolesRaw ? JSON.parse(rolesRaw) : undefined;
+  } catch {
+    roles = undefined;
+  }
+  const isProfileComplete = toBool(q.is_profile_complete);
+  return { token, refreshToken, roles, isProfileComplete };
 };
 
 const Login = () => {
@@ -56,10 +92,7 @@ const Login = () => {
   const { fcmToken } = useNotificationStore();
   const [availableRoles, setAvailableRoles] = useState<RoleData[]>([]);
   const [showRoleSheet, setShowRoleSheet] = useState(false);
-  const [pendingLogin, setPendingLogin] = useState<{
-    token: string;
-    refreshToken: string;
-  } | null>(null);
+  const [pendingLogin, setPendingLogin] = useState<PendingLogin | null>(null);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
 
@@ -80,58 +113,82 @@ const Login = () => {
   const { mutate, isPending } = useLogin();
 
   const completeLogin = useCallback(
-    async (token: string, refreshToken: string, role: RoleData) => {
+    async (
+      token: string,
+      refreshToken: string,
+      role?: RoleData,
+      isProfileComplete: boolean = true,
+    ) => {
       setIsNavigating(true);
-      logIn(token, refreshToken);
-      setRoleId(role.roleid);
-      setSelectedRole(role.rolename);
+      try {
+        // 1. save token first (sync requests need auth)
+        logIn(token, refreshToken, isProfileComplete);
+        if (role) {
+          setRoleId(role.roleid);
+          setSelectedRole(role.rolename);
+        }
 
-      await Promise.all([syncAndClearGuestAddress(), syncAndClearGuestCart()]);
+        // 2. sync guest data, but never let a hanging request block navigation
+        await Promise.race([
+          Promise.allSettled([
+            syncAndClearGuestAddress(),
+            syncAndClearGuestCart(),
+          ]),
+          new Promise((resolve) => setTimeout(resolve, 8000)),
+        ]);
 
-      const route = roleRoutes[role.rolename];
-      if (route) {
-        router.navigate(route);
+        // 3. go home
+        const route = (role && roleRoutes[role.rolename]) ?? HOME_ROUTE;
+        router.replace(route);
+      } catch (e) {
+        console.error("Login completion error:", e);
+        toast.show({
+          variant: "danger",
+          label: "Error",
+          description: "Something went wrong. Please try again.",
+        });
+      } finally {
+        setIsNavigating(false);
       }
     },
-    [logIn, router, setRoleId, setSelectedRole],
+    [logIn, router, setRoleId, setSelectedRole, toast],
   );
 
   const handleGoogleToken = useCallback(
-    async (token: string, refreshToken: string, roles?: RoleData[]) => {
+    async (
+      token: string,
+      refreshToken: string,
+      roles?: RoleData[],
+      isProfileComplete: boolean = true,
+    ) => {
       if (roles && roles.length > 1) {
-        setPendingLogin({ token, refreshToken });
+        setPendingLogin({ token, refreshToken, isProfileComplete });
         setAvailableRoles(roles);
         setShowRoleSheet(true);
         return;
       }
-
-      if (roles && roles.length === 1) {
-        await completeLogin(token, refreshToken, roles[0]);
-        return;
-      }
-
-      logIn(token, refreshToken);
-      await Promise.all([syncAndClearGuestAddress(), syncAndClearGuestCart()]);
-      router.navigate("/(app)/(tabs)/(home)");
+      await completeLogin(token, refreshToken, roles?.[0], isProfileComplete);
     },
-    [completeLogin, logIn, router],
+    [completeLogin],
   );
 
+  // Deep link listener (backup in case the browser session doesn't return the url)
   useEffect(() => {
     const subscription = Linking.addEventListener("url", async ({ url }) => {
       if (!url.includes("call-back") && !url.includes("callback")) return;
 
       try {
-        const parsed = Linking.parse(url);
-        const token = parsed.queryParams?.token as string | undefined;
-        const refreshToken =
-          (parsed.queryParams?.refresh_token as string) ?? "";
-        const rolesRaw = parsed.queryParams?.roles as string | undefined;
-        const roles = rolesRaw ? JSON.parse(rolesRaw) : undefined;
+        const { token, refreshToken, roles, isProfileComplete } =
+          parseAuthParams(url);
 
         if (token) {
           setIsGoogleLoading(false);
-          await handleGoogleToken(token, refreshToken, roles);
+          await handleGoogleToken(
+            token,
+            refreshToken,
+            roles,
+            isProfileComplete,
+          );
         }
       } catch (e) {
         console.error("Deep link parse error:", e);
@@ -149,7 +206,12 @@ const Login = () => {
       setPendingLogin(null);
 
       if (loginData) {
-        await completeLogin(loginData.token, loginData.refreshToken, role);
+        await completeLogin(
+          loginData.token,
+          loginData.refreshToken,
+          role,
+          loginData.isProfileComplete,
+        );
       }
     },
     [pendingLogin, completeLogin],
@@ -160,29 +222,46 @@ const Login = () => {
     setPendingLogin(null);
   }, []);
 
-  const onSubmit = async (data: LoginFormData) => {
-    const payload = { ...data, devicetoken: fcmToken || null };
+  const onSubmit = (data: LoginFormData) => {
+    mutate(
+      { ...data, devicetoken: fcmToken || null },
+      {
+        onSuccess: async (res) => {
+          // TEMP: check the real response shape, then remove
+          console.log("Login response:", res);
 
-    mutate(payload, {
-      onSuccess: async (res) => {
-        if (!res.token || !res.refresh_token) return;
+          if (!res?.token || !res?.refresh_token) {
+            toast.show({
+              variant: "danger",
+              label: "Login Failed",
+              description: res?.message ?? "No token received.",
+            });
+            return;
+          }
 
-        if (res?.roles && res?.roles.length > 1) {
-          setPendingLogin({
-            token: res.token,
-            refreshToken: res.refresh_token,
-          });
-          setAvailableRoles(res.roles);
-          setShowRoleSheet(true);
-          return;
-        }
+          const isProfileComplete = toBool((res as any).is_profile_complete);
+          const roles: RoleData[] = res.roles ?? [];
 
-        const singleRole = res?.roles?.[0];
-        if (singleRole) {
-          await completeLogin(res.token, res.refresh_token, singleRole);
-        }
+          if (roles.length > 1) {
+            setPendingLogin({
+              token: res.token,
+              refreshToken: res.refresh_token,
+              isProfileComplete,
+            });
+            setAvailableRoles(roles);
+            setShowRoleSheet(true);
+            return;
+          }
+
+          await completeLogin(
+            res.token,
+            res.refresh_token,
+            roles[0],
+            isProfileComplete,
+          );
+        },
       },
-    });
+    );
   };
 
   const { refetch: fetchGoogleAuth } = useGoogleLogin();
@@ -213,20 +292,22 @@ const Login = () => {
       }
 
       if (browserResult.type === "success" && browserResult.url) {
-        const parsed = Linking.parse(browserResult.url);
-        const token = parsed.queryParams?.token as string | undefined;
-        const refreshToken =
-          (parsed.queryParams?.refresh_token as string) ?? "";
-        const rolesRaw = parsed.queryParams?.roles as string | undefined;
-        const roles = rolesRaw ? JSON.parse(rolesRaw) : undefined;
+        const { token, refreshToken, roles, isProfileComplete } =
+          parseAuthParams(browserResult.url);
 
         if (token) {
           setIsGoogleLoading(false);
-          await handleGoogleToken(token, refreshToken, roles);
+          await handleGoogleToken(
+            token,
+            refreshToken,
+            roles,
+            isProfileComplete,
+          );
           return;
         }
       }
 
+      // Fallback: backend did not redirect to the app scheme
       const googleRedirectUrl = result.data.url;
       const callbackUrl = googleRedirectUrl.replace(
         /\/auth\/google\/redirect.*$/,
@@ -249,6 +330,7 @@ const Login = () => {
             data.token,
             data.refresh_token ?? "",
             data.roles,
+            toBool(data.is_profile_complete),
           );
           return;
         }
@@ -285,7 +367,7 @@ const Login = () => {
           <Image
             source={AppImage}
             resizeMode="contain"
-            className="w-full h-[240px]"
+            className="w-6/12 h-[240px]"
           />
         </View>
         <View className="relative flex-1 px-6 pt-5 pb-8 justify-center bg-white rounded-t-4xl">
@@ -339,7 +421,7 @@ const Login = () => {
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
             activeOpacity={0.8}
-            className={`bg-primary py-3.5 rounded-xl shadow-sm mb-6 ${
+            className={`bg-primary py-3.5 rounded-lg shadow-sm mb-6 ${
               isPending ? "opacity-70" : ""
             }`}
           >
@@ -359,9 +441,6 @@ const Login = () => {
           </View>
 
           <View className="flex-row items-center justify-center mb-6 gap-10">
-            <TouchableOpacity>
-              <FacebookIcon size={40} />
-            </TouchableOpacity>
             <TouchableOpacity
               onPress={handleGoogleLogin}
               disabled={isGoogleLoading}
@@ -381,9 +460,7 @@ const Login = () => {
               activeOpacity={0.7}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
-              <Text className="text-primary-dark font-inter-bold">
-                Sign Up
-              </Text>
+              <Text className="text-primary-dark font-inter-bold">Sign Up</Text>
             </TouchableOpacity>
           </View>
         </View>

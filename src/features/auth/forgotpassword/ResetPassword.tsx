@@ -4,13 +4,13 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import { useForm } from "react-hook-form";
 import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import * as yup from "yup";
 import { useResetPassword } from "./hooks";
@@ -100,7 +100,7 @@ const ResetPassword = () => {
           <TouchableOpacity
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
-            className={`bg-primary py-3.5 rounded-xl shadow-sm flex-row justify-center items-center ${isPending ? "opacity-70" : ""}`}
+            className={`bg-primary py-3.5 rounded-lg shadow-sm flex-row justify-center items-center ${isPending ? "opacity-70" : ""}`}
           >
             {isPending && <ActivityIndicator color="white" className="mr-2" />}
             <Text className="text-white font-semibold">Create Account</Text>

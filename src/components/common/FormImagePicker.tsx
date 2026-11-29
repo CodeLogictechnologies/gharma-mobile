@@ -2,16 +2,13 @@ import * as DocumentPicker from "expo-document-picker";
 import { Camera } from "lucide-react-native";
 import React from "react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
-import { Image, Text, TouchableOpacity, View } from "react-native";
-
-type ImageType = "profile" | "document";
-
-interface BasePickerProps<T extends FieldValues> {
-  control: Control<T>;
-  name: FieldPath<T>;
-  label?: string;
-  type: ImageType;
-}
+import {
+  ActivityIndicator,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 const pickImage = async (onChange: (uri: string) => void) => {
   const result = await DocumentPicker.getDocumentAsync({
@@ -20,6 +17,59 @@ const pickImage = async (onChange: (uri: string) => void) => {
   });
   if (!result.canceled) onChange(result.assets[0].uri);
 };
+
+interface AvatarImagePickerProps {
+  value?: string | null;
+  onChange: (uri: string) => void;
+  fallbackUri?: string;
+  loading?: boolean;
+}
+
+export const AvatarImagePicker = ({
+  value,
+  onChange,
+  fallbackUri,
+  loading = false,
+}: AvatarImagePickerProps) => {
+  const uri = value || fallbackUri;
+
+  return (
+    <TouchableOpacity
+      onPress={() => pickImage(onChange)}
+      activeOpacity={0.8}
+      disabled={loading}
+      accessibilityRole="button"
+      accessibilityLabel="Change profile photo"
+      className="relative mt-1 mb-2"
+    >
+      <View className="w-20 h-20 rounded-full border-2 border-white bg-white shadow-sm overflow-hidden items-center justify-center">
+        {uri ? (
+          <Image
+            source={{ uri }}
+            className="h-full w-full"
+            resizeMode="cover"
+          />
+        ) : (
+          <Camera color="gray" size={22} />
+        )}
+
+        {loading && (
+          <View className="absolute inset-0 bg-black/40 items-center justify-center">
+            <ActivityIndicator color="white" />
+          </View>
+        )}
+      </View>
+
+      <View className="absolute bottom-1 right-0.5">
+        <View className="bg-primary p-1.5 rounded-full">
+          <Camera color="white" size={13} strokeWidth={2} />
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+};
+
+// ─── Form-bound profile picker ───
 
 interface FormProfileImagePickerProps<T extends FieldValues> {
   control: Control<T>;
@@ -85,9 +135,7 @@ export const FormDocumentImagePicker = <T extends FieldValues>({
           onPress={() => pickImage(onChange)}
           activeOpacity={0.8}
           className={`w-full rounded-xl border-2 border-dashed overflow-hidden ${
-            value
-              ? "border-primary bg-primary/5"
-              : "border-gray-300 bg-gray-50"
+            value ? "border-primary bg-primary/5" : "border-gray-300 bg-gray-50"
           }`}
         >
           {value ? (
@@ -122,7 +170,7 @@ export const FormDocumentImagePicker = <T extends FieldValues>({
   );
 };
 
-// ─── Default export (backward compatible — acts as profile picker) ─
+// ─── Default export (backward compatible — acts as profile picker) ───
 
 interface FormImagePickerProps<T extends FieldValues> {
   control: Control<T>;
