@@ -4,18 +4,19 @@
     "slug": "gharma",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/gharma.png",
+    "icon": "./assets/images/app-icon.png",
     "scheme": "gharma",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/images/gharma.png",
-      "bundleIdentifier": "com.bibash2057.gharma",
+      "icon": "./assets/images/app-icon.png",
+      "bundleIdentifier": "com.gharma.app",
       "googleServicesFile": "./configs/GoogleService-Info.plist",
       "infoPlist": {
         "UIBackgroundModes": ["remote-notification", "location"]
       }
     },
     "android": {
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -34,7 +35,7 @@
         "android.permission.FOREGROUND_SERVICE_LOCATION"
       ],
       "googleServicesFile": "./configs/google-services.json",
-      "package": "com.bibash2057.gharma"
+      "package": "com.gharma.app"
     },
     "web": {
       "output": "static",
@@ -82,7 +83,6 @@
           "enableFileSharing": true
         }
       ],
-
       "expo-router",
       [
         "expo-splash-screen",
@@ -139,8 +139,16 @@
             "multipleShareMimeTypes": ["image/*"]
           }
         }
-      ]
+      ],
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "exclude": ["react-native-render-html"]
+      }
+    },
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": false,
