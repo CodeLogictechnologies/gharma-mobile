@@ -45,3 +45,7 @@ app-example
 # generated native folders
 /ios
 /android
+
+android/app/gharma-release.keystore
+configs/gharma-release.keystore
+configs/debug.keystore

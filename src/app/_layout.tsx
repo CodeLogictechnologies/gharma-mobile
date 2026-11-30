@@ -1,3 +1,4 @@
+import NetworkButton from "@/components/common/NetworkButton";
 import { useCustomerAddress } from "@/features/address/hooks";
 import { useAddressStore, useHasAddress } from "@/features/address/store";
 import "@/global.css";
@@ -74,7 +75,7 @@ export default function RootLayout() {
         onReady={() => setNavigationReady(true)}
         onRedirectHandled={() => setRedirectHandled(true)}
       />
-      {/* <NetworkButton /> */}
+      <NetworkButton />
     </AppProviders>
   );
 }
