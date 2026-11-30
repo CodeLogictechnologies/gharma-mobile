@@ -105,7 +105,6 @@
       "expo-secure-store",
       ["./configs/withMaterialTheme.js"],
       ["./configs/withManifestFixes.js"],
-      ["./configs/withEsewaFontRegistration.js"],
       [
         "expo-notifications",
         {
