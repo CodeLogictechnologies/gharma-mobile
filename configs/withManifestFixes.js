@@ -19,7 +19,7 @@ module.exports = function withManifestFixes(config) {
     }
 
     // Add tools:replace to <application>
-    // This overrides conflicting attributes from :expo-esewa$EsewaSdk
+    // Overrides conflicting android:theme / enableOnBackInvokedCallback attributes from libraries
     application.$['tools:replace'] = 'android:enableOnBackInvokedCallback,android:theme';
 
     // Optional: force your preferred values (already set by Expo, but explicit)
