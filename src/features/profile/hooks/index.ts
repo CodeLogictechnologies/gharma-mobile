@@ -4,6 +4,7 @@ import { request } from "@/services/api/client";
 import { useAuthStore } from "@/store/useAuth";
 import { CommonAPIResponse } from "@/types";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
 import { useToast } from "heroui-native";
 import { LoyaltyPointResponse, UserProfileResponse } from "../types";
 
@@ -98,6 +99,36 @@ export const useProfileUpdate = () => {
       });
 
       console.error("Profile Update Error:", error);
+    },
+  });
+};
+
+export const useDeleteAccount = () => {
+  const { toast } = useToast();
+  const logOut = useAuthStore((state) => state.logOut);
+
+  return useMutation({
+    mutationFn: () =>
+      request<CommonAPIResponse>({
+        url: `/user`,
+        method: "DELETE",
+      }),
+    onSuccess: (res) => {
+      logOut();
+      toast.show({
+        variant: "success",
+        label: "Account Deleted",
+        description: res?.message ?? "Your account has been deleted.",
+      });
+      router.replace("/(auth)/login");
+    },
+    onError: (error: any) => {
+      toast.show({
+        variant: "danger",
+        label: "Error",
+        description:
+          error.response?.data?.message ?? "Failed to delete account.",
+      });
     },
   });
 };

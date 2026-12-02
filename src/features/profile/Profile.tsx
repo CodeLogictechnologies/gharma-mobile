@@ -23,19 +23,26 @@ import {
   ShoppingBag,
   Tag,
   Ticket,
+  Trash2,
   Truck,
   User,
 } from "lucide-react-native";
 import React, { useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 import MenuItem from "./components/MenuItem";
-import { useGetUserDetails, useProfileUpdate, useUserLoyalty } from "./hooks";
+import {
+  useDeleteAccount,
+  useGetUserDetails,
+  useProfileUpdate,
+  useUserLoyalty,
+} from "./hooks";
 
 const VERIFICATION_DAYS = 4;
 
@@ -205,8 +212,24 @@ const Profile = () => {
   const { data: loyalty } = useUserLoyalty();
   const { mutate: logout } = useLogOut();
   const { mutate: updateProfile, isPending: isUploading } = useProfileUpdate();
+  const { mutate: deleteAccount, isPending: isDeleting } = useDeleteAccount();
 
   const [localImage, setLocalImage] = useState<string>();
+
+  const confirmDeleteAccount = () => {
+    Alert.alert(
+      "Delete Account",
+      "Are you sure you want to delete your account? This action is permanent and all your data will be lost.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => deleteAccount(),
+        },
+      ],
+    );
+  };
 
   const handleImageChange = (uri: string) => {
     if (!user || isUploading) return;
@@ -398,6 +421,22 @@ const Profile = () => {
           >
             <LogOut color="#ff4d4d" size={20} />
             <Text className="text-red-500 font-bold text-md ml-2">Logout</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={confirmDeleteAccount}
+            disabled={isDeleting}
+            activeOpacity={0.7}
+            className="flex-row items-center justify-center border border-red-600 bg-red-50 rounded-md py-3 mt-3 mb-4"
+          >
+            {isDeleting ? (
+              <ActivityIndicator size="small" color="#dc2626" />
+            ) : (
+              <Trash2 color="#dc2626" size={20} />
+            )}
+            <Text className="text-red-600 font-bold text-md ml-2">
+              {isDeleting ? "Deleting..." : "Delete Account"}
+            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
