@@ -2,6 +2,7 @@ import { AvatarImagePicker } from "@/components/common/FormImagePicker";
 import { useLogOut } from "@/features/auth/login/hooks";
 import { useAuthStore } from "@/store/useAuth";
 import { router } from "expo-router";
+import { Dialog } from "heroui-native";
 import {
   Bell,
   ChevronLeft,
@@ -35,7 +36,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { Dialog } from "heroui-native";
 import MenuItem from "./components/MenuItem";
 import {
   useDeleteAccount,
@@ -263,6 +263,12 @@ const Profile = () => {
           <View className="flex-1 items-center">
             <Text className="text-lg font-bold">Profile</Text>
           </View>
+          <TouchableOpacity
+            onPress={() => setShowDeleteDialog(true)}
+            activeOpacity={0.7}
+          >
+            <Trash2 color="#dc2626" size={20} />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -407,17 +413,6 @@ const Profile = () => {
           >
             <LogOut color="#ff4d4d" size={20} />
             <Text className="text-red-500 font-bold text-md ml-2">Logout</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => setShowDeleteDialog(true)}
-            activeOpacity={0.7}
-            className="flex-row items-center justify-center border border-red-600 bg-red-50 rounded-md py-3 mt-3 mb-4"
-          >
-            <Trash2 color="#dc2626" size={20} />
-            <Text className="text-red-600 font-bold text-md ml-2">
-              Delete Account
-            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
