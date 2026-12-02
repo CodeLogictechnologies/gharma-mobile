@@ -57,7 +57,7 @@ export default function PromotionSection({ promotion }: Props) {
     });
   };
   return (
-    <View className="mt-5 mx-4 rounded-2xl overflow-hidden bg-white border border-slate-100">
+    <View className="mt-5 mx-4 rounded-lg overflow-hidden bg-white border border-slate-100">
       {promotion.image ? (
         <TouchableOpacity activeOpacity={0.9} onPress={handlePress}>
           <Image

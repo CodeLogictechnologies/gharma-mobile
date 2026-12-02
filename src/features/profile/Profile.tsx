@@ -349,7 +349,7 @@ const Profile = () => {
           <View className="flex-row gap-3 mb-6">
             <TouchableOpacity
               activeOpacity={0.7}
-              className="flex-1 border border-primary/30 rounded-xl p-3 items-center bg-white shadow-xs"
+              className="flex-1 border border-primary/30 rounded-md p-3 items-center bg-white shadow-xs"
             >
               <View className="flex-row items-center gap-2 mb-1">
                 <Ticket color="#d7a11b" size={18} />
@@ -361,7 +361,7 @@ const Profile = () => {
 
             <TouchableOpacity
               activeOpacity={0.7}
-              className="flex-1 border border-primary/30 rounded-xl p-3 items-center bg-white shadow-xs"
+              className="flex-1 border border-primary/30 rounded-md p-3 items-center bg-white shadow-xs"
             >
               <View className="flex-row items-center gap-2 mb-1">
                 <Coins color="#d7a11b" size={18} />
@@ -377,7 +377,7 @@ const Profile = () => {
           {menuSections.map((section, sectionIndex) => (
             <View
               key={sectionIndex}
-              className="bg-white rounded-xl px-4 mb-4 border border-gray-100"
+              className="bg-white rounded-md px-4 mb-4 border border-gray-100"
             >
               {section.map((item, index) => (
                 <MenuItem
@@ -394,7 +394,7 @@ const Profile = () => {
           <TouchableOpacity
             onPress={() => logout()}
             activeOpacity={0.7}
-            className="flex-row items-center justify-center border border-red-400 rounded-xl py-3 mt-2"
+            className="flex-row items-center justify-center border border-red-400 rounded-md py-3 mt-2"
           >
             <LogOut color="#ff4d4d" size={20} />
             <Text className="text-red-500 font-bold text-md ml-2">Logout</Text>

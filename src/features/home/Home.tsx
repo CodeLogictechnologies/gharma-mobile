@@ -315,7 +315,7 @@ export default function Home() {
           <TouchableOpacity
             onPress={() => router.navigate("/productsearch")}
             activeOpacity={0.8}
-            className="flex-1 flex-row items-center bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm"
+            className="flex-1 flex-row items-center bg-white border border-slate-200 rounded-md px-4 py-3 shadow-sm"
           >
             <Search size={16} color="#9CA3AF" />
             <Text className="ml-2 text-gray-400 text-sm flex-1">
@@ -325,7 +325,7 @@ export default function Home() {
           <TouchableOpacity
             onPress={() => router.navigate("/(app)/scan")}
             activeOpacity={0.8}
-            className="p-3 bg-white rounded-xl border border-slate-200 shadow-sm"
+            className="p-3 bg-white rounded-md border border-slate-200 shadow-sm"
           >
             <ScanQrCode size={20} color="#1f2937" strokeWidth={1.5} />
           </TouchableOpacity>
@@ -399,7 +399,7 @@ export default function Home() {
               {isCategoryLoading
                 ? Array.from({ length: 8 }).map((_, idx) => (
                     <View key={idx} className="items-center w-20">
-                      <View className="w-20 h-20 rounded-2xl bg-slate-100 mb-2" />
+                      <View className="w-20 h-20 rounded-lg bg-slate-100 mb-2" />
                       <View className="w-14 h-2 rounded-full bg-slate-100" />
                     </View>
                   ))
@@ -418,7 +418,7 @@ export default function Home() {
                       activeOpacity={0.7}
                       className="items-center w-20"
                     >
-                      <View className="w-20 h-20 rounded-2xl bg-sky-50 items-center justify-center mb-2 p-2">
+                      <View className="w-20 h-20 rounded-lg bg-sky-50 items-center justify-center mb-2 p-2">
                         <Image
                           source={{ uri: item.image }}
                           className="w-full h-full"
@@ -464,7 +464,7 @@ export default function Home() {
               {isBrandLoading
                 ? Array.from({ length: 8 }).map((_, idx) => (
                     <View key={idx} className="items-center w-20">
-                      <View className="w-20 h-20 rounded-xl bg-slate-100 mb-2" />
+                      <View className="w-20 h-20 rounded-md bg-slate-100 mb-2" />
                       <View className="w-14 h-2 rounded-full bg-slate-100" />
                     </View>
                   ))
@@ -480,7 +480,7 @@ export default function Home() {
                       activeOpacity={0.7}
                       className="items-center w-20"
                     >
-                      <View className="w-20 h-20 rounded-xl bg-slate-50 items-center justify-center mb-2 p-2">
+                      <View className="w-20 h-20 rounded-md bg-slate-50 items-center justify-center mb-2 p-2">
                         <Image
                           source={{ uri: item.image_url }}
                           className="w-full h-full"
@@ -575,7 +575,7 @@ export default function Home() {
             />
           </View>
 
-          <View className="h-28 my-4 rounded-xl overflow-hidden">
+          <View className="h-28 my-4 rounded-md overflow-hidden">
             <Image
               source={{
                 uri: "https://www.shutterstock.com/image-vector/super-sale-promotional-banner-promo-600nw-2570295095.jpg",
@@ -618,7 +618,7 @@ export default function Home() {
             onRemoveAddToCart={(id) => addToCart(id, -1)}
           />
 
-          <View className="h-28 my-4 rounded-xl overflow-hidden">
+          <View className="h-28 my-4 rounded-md overflow-hidden">
             <Image
               source={{
                 uri: "https://i.pinimg.com/736x/c2/40/b5/c240b5d24e6161f2a4a3619da5307f7b.jpg",

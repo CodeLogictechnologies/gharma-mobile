@@ -241,7 +241,7 @@ const ProductCard = ({
   };
 
   return (
-    <View style={{ width: CARD_WIDTH }} className="bg-white rounded-2xl">
+    <View style={{ width: CARD_WIDTH }} className="bg-white rounded-lg">
       <View
         style={{
           width: CARD_WIDTH,
@@ -251,7 +251,7 @@ const ProductCard = ({
       >
         <View
           style={{ width: CARD_WIDTH, height: IMAGE_HEIGHT }}
-          className="bg-slate-50 rounded-xl overflow-hidden"
+          className="bg-slate-50 rounded-md overflow-hidden"
         >
           {firstImage ? (
             <View

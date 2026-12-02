@@ -274,7 +274,7 @@ const OrderStatusBottomSheet = ({
               <TouchableOpacity
                 onPress={() => refetch()}
                 activeOpacity={0.8}
-                className="bg-primary px-6 py-2.5 rounded-xl mt-4 shadow-sm"
+                className="bg-primary px-6 py-2.5 rounded-md mt-4 shadow-sm"
               >
                 <Text className="text-white text-sm font-inter-bold">
                   Retry

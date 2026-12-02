@@ -70,10 +70,10 @@ const Favourite = () => {
 
   const renderItem = useCallback(
     ({ item }: { item: FavouriteItem }) => (
-      <View className="bg-white rounded-xl p-3 flex-row mb-3 shadow-xs border border-gray-100">
+      <View className="bg-white rounded-md p-3 flex-row mb-3 shadow-xs border border-gray-100">
         <Image
           source={{ uri: item.image }}
-          className="w-24 h-24 rounded-xl bg-gray-100"
+          className="w-24 h-24 rounded-md bg-gray-100"
           resizeMode="cover"
         />
 
@@ -191,7 +191,7 @@ const Favourite = () => {
           <TouchableOpacity
             onPress={() => router.navigate("/login")}
             activeOpacity={0.8}
-            className="mt-6 bg-primary px-8 py-3 rounded-xl shadow-sm"
+            className="mt-6 bg-primary px-8 py-3 rounded-md shadow-sm"
           >
             <Text className="text-white font-inter-bold text-sm">Log In</Text>
           </TouchableOpacity>
@@ -288,7 +288,7 @@ const Favourite = () => {
         >
           <TouchableOpacity
             activeOpacity={0.8}
-            className={`bg-primary py-3.5 rounded-lg shadow-sm ${
+            className={`bg-primary py-3.5 rounded-md shadow-sm ${
               false ? "opacity-70" : ""
             }`}
           >

@@ -121,7 +121,7 @@ const Register = () => {
           />
         </View>
 
-        <View className="flex-row bg-gray-100 rounded-xl p-1 gap-1 mb-5">
+        <View className="flex-row bg-gray-100 rounded-md p-1 gap-1 mb-5">
           {(["retailer", "wholesaler"] as Role[]).map((r) => (
             <TouchableOpacity
               key={r}
@@ -250,12 +250,12 @@ const Register = () => {
         <TouchableOpacity
           onPress={handleSubmit(onSubmit)}
           disabled={isPending}
-          className={`bg-primary py-3.5 rounded-lg shadow-sm flex flex-row items-center justify-center mt-5 ${
+          className={`bg-primary py-3.5 rounded-md shadow-sm flex flex-row items-center justify-center mt-5 ${
             isPending ? "opacity-60" : ""
           }`}
         >
           {isPending && <ActivityIndicator color="white" className="mr-2" />}
-          <Text className="text-white font-medium text-[15px]">
+          <Text className="text-white font-inter-bold text-base">
             Create Account
           </Text>
         </TouchableOpacity>

@@ -46,7 +46,7 @@ export default function Promotion() {
 
   const BannerHeader = bannerImage ? (
     <View
-      className="rounded-2xl overflow-hidden mb-3 mt-3"
+      className="rounded-lg overflow-hidden mb-3 mt-3"
       style={{ backgroundColor: bgColor }}
     >
       <Image

@@ -134,7 +134,7 @@ export const FormDocumentImagePicker = <T extends FieldValues>({
         <TouchableOpacity
           onPress={() => pickImage(onChange)}
           activeOpacity={0.8}
-          className={`w-full rounded-xl border-2 border-dashed overflow-hidden ${
+          className={`w-full rounded-md border-2 border-dashed overflow-hidden ${
             value ? "border-primary bg-primary/5" : "border-gray-300 bg-gray-50"
           }`}
         >

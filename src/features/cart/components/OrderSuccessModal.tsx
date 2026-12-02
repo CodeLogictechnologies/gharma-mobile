@@ -205,7 +205,7 @@ const OrderSuccessModal = ({
             <TouchableOpacity
               onPress={handleViewInvoice}
               disabled={!invoiceUrl}
-              className={`flex-row items-center justify-center gap-2 py-3 rounded-xl border border-dashed ${
+              className={`flex-row items-center justify-center gap-2 py-3 rounded-md border border-dashed ${
                 !invoiceUrl
                   ? "border-gray-300 bg-gray-50"
                   : "border-primary bg-primary/5"
@@ -224,7 +224,7 @@ const OrderSuccessModal = ({
             <TouchableOpacity
               onPress={handleDownloadInvoice}
               disabled={downloading || !invoiceUrl}
-              className={`flex-row items-center justify-center gap-2 py-3 rounded-xl border border-dashed ${
+              className={`flex-row items-center justify-center gap-2 py-3 rounded-md border border-dashed ${
                 downloading || !invoiceUrl
                   ? "border-gray-300 bg-gray-50"
                   : "border-primary bg-primary/5"
@@ -249,7 +249,7 @@ const OrderSuccessModal = ({
             <TouchableOpacity
               onPress={handleContinueShopping}
               activeOpacity={0.85}
-              className="bg-primary py-3.5 rounded-lg items-center"
+              className="bg-primary py-3.5 rounded-md items-center"
             >
               <Text className="text-white font-inter-bold text-base">
                 Continue Shopping

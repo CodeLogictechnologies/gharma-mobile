@@ -14,7 +14,7 @@ import {
 const BrandSkeleton = () => {
   return (
     <View className="w-[22%] items-center mb-5">
-      <View className="aspect-square w-full bg-slate-50 rounded-xl p-2 mb-2 flex items-center justify-center animate-pulse">
+      <View className="aspect-square w-full bg-slate-50 rounded-md p-2 mb-2 flex items-center justify-center animate-pulse">
         <View className="w-10 h-10 bg-gray-200 rounded-full" />
       </View>
       <View className="w-16 h-3 bg-gray-200 rounded animate-pulse" />
@@ -34,7 +34,7 @@ const BrandCard = ({ item }: { item: any }) => {
       activeOpacity={0.7}
       className="w-[22%] items-center mb-5"
     >
-      <View className="aspect-square w-full bg-slate-50 rounded-xl p-2 mb-2 flex items-center justify-center">
+      <View className="aspect-square w-full bg-slate-50 rounded-md p-2 mb-2 flex items-center justify-center">
         <Image
           source={{ uri: item?.image_url }}
           className="w-full h-full"

@@ -94,7 +94,7 @@ export const RoleSelectionSheet = ({
               activeOpacity={0.7}
               onPress={() => handleSelect(role)}
               disabled={isLoading}
-              className={`py-4 px-5 mb-3 rounded-2xl border flex-row items-center justify-center ${
+              className={`py-4 px-5 mb-3 rounded-lg border flex-row items-center justify-center ${
                 isSelected
                   ? "bg-primary/10 border-primary"
                   : "bg-gray-50 border-gray-200"

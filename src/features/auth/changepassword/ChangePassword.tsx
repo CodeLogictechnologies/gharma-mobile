@@ -118,14 +118,14 @@ const ChangePassword = () => {
           <TouchableOpacity
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
-            className={`bg-primary py-3.5 rounded-lg shadow-sm mb-6 ${
+            className={`bg-primary py-3.5 rounded-md shadow-sm mb-6 ${
               isPending ? "opacity-70" : ""
             }`}
           >
             {isPending ? (
               <ActivityIndicator color="white" />
             ) : (
-              <Text className="text-white text-center font-semibold text-base">
+              <Text className="text-white text-center font-inter-bold text-base">
                 Update Password
               </Text>
             )}

@@ -209,7 +209,7 @@ export default function MyAddress() {
                   key={addr.id}
                   onPress={() => handleSelect(addr.id)}
                   activeOpacity={0.8}
-                  className={`mb-3 rounded-xl border p-4 ${
+                  className={`mb-3 rounded-md border p-4 ${
                     isSelected
                       ? "border-primary bg-primary-tint/60"
                       : "border-gray-100 bg-white"
@@ -217,7 +217,7 @@ export default function MyAddress() {
                 >
                   <View className="flex-row items-start gap-3">
                     <View
-                      className={`w-10 h-10 rounded-xl items-center justify-center mt-0.5 ${
+                      className={`w-10 h-10 rounded-md items-center justify-center mt-0.5 ${
                         available ? "bg-green-50" : "bg-gray-50"
                       }`}
                     >
@@ -312,7 +312,7 @@ export default function MyAddress() {
 
         <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-5 pt-4 pb-8">
           <TouchableOpacity
-            className="flex-row items-center justify-center gap-2 bg-primary py-3.5 rounded-lg shadow-sm"
+            className="flex-row items-center justify-center gap-2 bg-primary py-3.5 rounded-md shadow-sm"
             activeOpacity={0.8}
             onPress={() => router.push("/address")}
           >
@@ -330,7 +330,7 @@ export default function MyAddress() {
       >
         <Dialog.Portal>
           <Dialog.Overlay className="bg-black/50" />
-          <Dialog.Content className="bg-white rounded-2xl p-0 w-[90%] max-w-[340px] mx-auto overflow-hidden">
+          <Dialog.Content className="bg-white rounded-lg p-0 w-[90%] max-w-[340px] mx-auto overflow-hidden">
             <View className="px-5 pt-5 pb-3">
               <Text className="text-lg font-bold text-gray-900">
                 Remove Address?

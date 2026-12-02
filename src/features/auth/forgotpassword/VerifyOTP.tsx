@@ -66,7 +66,7 @@ const VerifyOTP = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1 px-6 pt-10 pb-8">
-          <Text className="text-3xl font-bold text-center text-gray-800 mb-2">
+          <Text className="text-2xl font-bold text-center text-gray-800 mb-2">
             Verification Code
           </Text>
           <Text className="text-center text-gray-500 mb-8">
@@ -102,7 +102,7 @@ const VerifyOTP = () => {
                         return (
                           <View
                             key={index}
-                            className={`w-12 h-14 border-2 rounded-lg justify-center items-center bg-gray-50 ${
+                            className={`w-12 h-14 border-2 rounded-md justify-center items-center bg-gray-50 ${
                               isFocused ? "border-primary" : "border-gray-200"
                             } ${char ? "border-primary" : ""}`}
                           >
@@ -126,12 +126,12 @@ const VerifyOTP = () => {
           <TouchableOpacity
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
-            className={`bg-primary py-3.5 rounded-lg flex-row justify-center items-center shadow-sm ${
+            className={`bg-primary py-3.5 rounded-md flex-row justify-center items-center shadow-sm ${
               isPending ? "opacity-70" : ""
             }`}
           >
             {isPending && <ActivityIndicator color="white" className="mr-2" />}
-            <Text className="text-white font-semibold">Verify & Proceed</Text>
+            <Text className="text-white font-inter-bold text-base">Verify & Proceed</Text>
           </TouchableOpacity>
 
           <TouchableOpacity className="mt-6">

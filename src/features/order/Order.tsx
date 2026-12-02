@@ -238,7 +238,7 @@ const OrderCard = React.memo(
         <View className="flex-row">
           <Image
             source={{ uri: item.image }}
-            className="w-20 h-20 rounded-xl bg-gray-50 border border-gray-100"
+            className="w-20 h-20 rounded-md bg-gray-50 border border-gray-100"
             resizeMode="cover"
           />
           <View className="flex-1 ml-3">

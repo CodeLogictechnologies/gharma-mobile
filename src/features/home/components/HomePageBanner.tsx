@@ -76,7 +76,7 @@ const HomePageBanner = () => {
           <View style={{ width: ITEM_WIDTH }} className="h-48 px-1">
             <Image
               source={{ uri: item.image }}
-              className="h-full w-full rounded-xl"
+              className="h-full w-full rounded-md"
               resizeMode="cover"
             />
           </View>

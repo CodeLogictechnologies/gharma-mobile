@@ -737,7 +737,7 @@ const ProductDetails = () => {
                         onPress={() => setSelectedVariant(varId)}
                         key={index}
                         activeOpacity={0.7}
-                        className={`w-36 px-4 py-2.5 mr-3 rounded-xl border ${isSelected ? "bg-primary-tint border-primary" : "bg-white border-slate-200"}`}
+                        className={`w-36 px-4 py-2.5 mr-3 rounded-md border ${isSelected ? "bg-primary-tint border-primary" : "bg-white border-slate-200"}`}
                       >
                         <Text className="text-gray-500 text-sm font-medium mb-1">
                           {item?.name}
@@ -843,7 +843,7 @@ const ProductDetails = () => {
                       source={{
                         uri: "https://www.shutterstock.com/image-vector/super-sale-promotional-banner-promo-600nw-2570295095.jpg",
                       }}
-                      className="h-full w-full rounded-xl"
+                      className="h-full w-full rounded-md"
                       resizeMode="cover"
                     />
                   </View>
@@ -852,7 +852,7 @@ const ProductDetails = () => {
                       source={{
                         uri: "https://www.shutterstock.com/image-vector/super-sale-promotional-banner-promo-600nw-2570295095.jpg",
                       }}
-                      className="h-full w-full rounded-xl"
+                      className="h-full w-full rounded-md"
                       resizeMode="cover"
                     />
                   </View>

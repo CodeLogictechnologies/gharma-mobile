@@ -22,7 +22,7 @@ export default function ProfileIncompleteModal({
       statusBarTranslucent
     >
       <View className="flex-1 items-center justify-center bg-black/50 px-6">
-        <View className="w-full rounded-2xl bg-white p-6 items-center">
+        <View className="w-full rounded-lg bg-white p-6 items-center">
           <View className="w-16 h-16 rounded-full bg-amber-50 items-center justify-center mb-4">
             <UserRound size={30} color="#d7a11b" />
           </View>
@@ -38,7 +38,7 @@ export default function ProfileIncompleteModal({
           <TouchableOpacity
             onPress={onComplete}
             activeOpacity={0.85}
-            className="w-full bg-primary rounded-lg py-3.5 items-center mt-6"
+            className="w-full bg-primary rounded-md py-3.5 items-center mt-6"
           >
             <Text className="text-white font-inter-semibold text-sm">
               Complete Profile

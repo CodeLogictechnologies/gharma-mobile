@@ -338,7 +338,7 @@ export default function AddressScreen() {
         >
           <ChevronLeft size={24} color="#1f2937" />
         </TouchableOpacity>
-        <View className="flex-1 flex-row items-center bg-gray-100 rounded-xl px-3 py-2.5 gap-2">
+        <View className="flex-1 flex-row items-center bg-gray-100 rounded-md px-3 py-2.5 gap-2">
           <Search size={18} color="#9CA3AF" />
           <TextInput
             className="flex-1 text-[15px] text-gray-900 py-0"
@@ -366,7 +366,7 @@ export default function AddressScreen() {
       </View>
 
       {isSearching && suggestions.length > 0 && (
-        <View className="absolute top-17.5 left-4 right-4 bg-white rounded-xl max-h-[250px] z-20 shadow-lg">
+        <View className="absolute top-17.5 left-4 right-4 bg-white rounded-md max-h-[250px] z-20 shadow-lg">
           <FlatList
             data={suggestions}
             keyExtractor={(item) => item.id.toString()}
@@ -467,7 +467,7 @@ export default function AddressScreen() {
                 },
               ],
             }}
-            className={`absolute top-3 left-4 right-4 flex-row items-center gap-2 px-4 py-2.5 rounded-xl shadow-md ${
+            className={`absolute top-3 left-4 right-4 flex-row items-center gap-2 px-4 py-2.5 rounded-md shadow-md ${
               deliveryAvailable
                 ? "bg-green-50 border border-green-200"
                 : "bg-amber-50 border border-amber-200"
@@ -491,7 +491,7 @@ export default function AddressScreen() {
           </Animated.View>
         ) : null}
         <TouchableOpacity
-          className="absolute right-4 bottom-5 bg-white p-3 rounded-xl shadow-md"
+          className="absolute right-4 bottom-5 bg-white p-3 rounded-md shadow-md"
           activeOpacity={0.7}
           onPress={handleUseCurrentLocation}
         >
@@ -537,7 +537,7 @@ export default function AddressScreen() {
           </View>
         )}
         <TouchableOpacity
-          className={`py-3.5 rounded-xl items-center ${
+          className={`py-3.5 rounded-md items-center ${
             !isMapReady
               ? "bg-gray-200"
               : deliveryAvailable

@@ -47,7 +47,7 @@ const ProductSearch = () => {
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
-      <View className="flex-row items-center h-11 border border-primary/50 rounded-xl bg-white shadow-sm">
+      <View className="flex-row items-center h-11 border border-primary/50 rounded-md bg-white shadow-sm">
         <TouchableOpacity
           className="w-10 h-10 items-center justify-center"
           onPress={() =>

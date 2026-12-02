@@ -370,7 +370,7 @@ const Login = () => {
             className="w-6/12 h-[240px]"
           />
         </View>
-        <View className="relative flex-1 px-6 pt-5 pb-8 justify-center bg-white rounded-t-4xl">
+        <View className="relative flex-1 px-6 pt-5 pb-8 justify-center bg-white rounded-t-2xl">
           <TouchableOpacity
             onPress={() => router.back()}
             activeOpacity={0.7}
@@ -380,7 +380,7 @@ const Login = () => {
             <ChevronLeft size={20} color="#000" />
           </TouchableOpacity>
 
-          <Text className="text-3xl font-bold text-center text-gray-800 mb-2">
+          <Text className="text-2xl font-bold text-center text-gray-800 mb-2">
             Log In
           </Text>
           <Text className="text-sm text-center text-gray-500 mb-8">
@@ -421,7 +421,7 @@ const Login = () => {
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
             activeOpacity={0.8}
-            className={`bg-primary py-3.5 rounded-lg shadow-sm mb-6 ${
+            className={`bg-primary py-3.5 rounded-md shadow-sm mb-6 ${
               isPending ? "opacity-70" : ""
             }`}
           >
@@ -475,7 +475,7 @@ const Login = () => {
 
       {isNavigating && (
         <View className="absolute inset-0 bg-black/30 z-50 items-center justify-center">
-          <View className="bg-white px-8 py-6 rounded-2xl items-center">
+          <View className="bg-white px-8 py-6 rounded-lg items-center">
             <ActivityIndicator size="large" color="#d7a11b" />
             <Text className="mt-3 text-gray-700 font-medium">
               Setting up...

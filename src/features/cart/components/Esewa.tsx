@@ -192,7 +192,7 @@ const EsewaPayment = forwardRef<EsewaPaymentHandle, EsewaPaymentProps>(
         onPress={handlePress}
         disabled={loading}
         activeOpacity={0.8}
-        className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-xl py-3 border ${
+        className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-md py-3 border ${
           selectOnly && isSelected
             ? "border-primary bg-primary-tint"
             : "border-gray-200"

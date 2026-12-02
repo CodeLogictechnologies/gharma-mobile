@@ -271,7 +271,7 @@ const ProfileUpdate = () => {
           activeOpacity={0.85}
           accessibilityRole="button"
           accessibilityState={{ disabled: saveDisabled, busy: isPending }}
-          className={`bg-primary py-3.5 rounded-xl flex-row items-center justify-center ${
+          className={`bg-primary py-3.5 rounded-md flex-row items-center justify-center ${
             saveDisabled ? "opacity-50" : ""
           }`}
         >

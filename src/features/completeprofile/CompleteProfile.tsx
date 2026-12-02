@@ -78,7 +78,7 @@ const CompleteProfile = () => {
         </Text>
 
         {/* Verification notice */}
-        <View className="flex-row items-start gap-2.5 bg-yellow-50 border border-yellow-300 rounded-xl px-3.5 py-3 mb-6">
+        <View className="flex-row items-start gap-2.5 bg-yellow-50 border border-yellow-300 rounded-md px-3.5 py-3 mb-6">
           <Clock color="#ca8a04" size={16} strokeWidth={2} />
           <View className="flex-1">
             <Text className="text-xs font-semibold text-yellow-800">
@@ -137,12 +137,12 @@ const CompleteProfile = () => {
         <TouchableOpacity
           onPress={handleSubmit(onSubmit)}
           disabled={isPending}
-          className={`bg-primary py-3.5 rounded-xl shadow-sm flex-row items-center justify-center mt-5 ${
+          className={`bg-primary py-3.5 rounded-md shadow-sm flex-row items-center justify-center mt-5 ${
             isPending ? "opacity-60" : ""
           }`}
         >
           {isPending && <ActivityIndicator color="white" className="mr-2" />}
-          <Text className="text-white font-medium text-[15px]">
+          <Text className="text-white font-inter-bold text-base">
             Save and Continue
           </Text>
         </TouchableOpacity>

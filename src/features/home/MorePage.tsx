@@ -153,7 +153,7 @@ const MorePage = () => {
             entering={FadeIn.duration(220)}
             exiting={FadeOut.duration(180)}
             layout={LinearTransition.springify().mass(0.8)}
-            className="flex-1 flex-row items-center bg-white border border-primary/50 rounded-3xl px-3 h-10 mx-4"
+            className="flex-1 flex-row items-center bg-white border border-primary/50 rounded-lg px-3 h-10 mx-4"
           >
             <Search size={15} color="#737373" strokeWidth={2} />
 

@@ -283,16 +283,16 @@ export default function DeliveryTrackingMap() {
         <View className="flex-row gap-3">
           <TouchableOpacity
             onPress={() => router.back()}
-            className="px-5 py-3 rounded-lg border border-gray-300"
+            className="px-5 py-3 rounded-md border border-gray-300"
           >
-            <Text className="text-gray-700 font-semibold">Go Back</Text>
+            <Text className="text-gray-700 font-inter-bold">Go Back</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => refetch()}
-            className="px-5 py-3 rounded-lg bg-primary flex-row items-center gap-2"
+            className="px-5 py-3 rounded-md bg-primary flex-row items-center gap-2"
           >
             <RefreshCw size={16} color="white" />
-            <Text className="text-white font-semibold">Retry</Text>
+            <Text className="text-white font-inter-bold">Retry</Text>
           </TouchableOpacity>
         </View>
       </View>

@@ -71,7 +71,7 @@ const ResetPassword = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1 px-6 pt-5 pb-8">
-          <Text className="text-3xl font-bold text-center text-gray-800 mb-2">
+          <Text className="text-2xl font-bold text-center text-gray-800 mb-2">
             NEW CREDENTIALS
           </Text>
           <Text className="text-center text-gray-500 mb-8">
@@ -100,10 +100,10 @@ const ResetPassword = () => {
           <TouchableOpacity
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
-            className={`bg-primary py-3.5 rounded-lg shadow-sm flex-row justify-center items-center ${isPending ? "opacity-70" : ""}`}
+            className={`bg-primary py-3.5 rounded-md shadow-sm flex-row justify-center items-center ${isPending ? "opacity-70" : ""}`}
           >
             {isPending && <ActivityIndicator color="white" className="mr-2" />}
-            <Text className="text-white font-semibold">Create Account</Text>
+            <Text className="text-white font-inter-bold text-base">Reset Password</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

@@ -348,7 +348,7 @@ const Cart = ({
             contentContainerStyle={{ padding: 12, gap: 10 }}
             showsVerticalScrollIndicator={false}
           >
-            <View className="bg-white rounded-xl p-4">
+            <View className="bg-white rounded-md p-4">
               <View className="flex-row justify-between items-center mb-3">
                 <TouchableOpacity
                   onPress={() => router.push("/myaddress")}
@@ -376,7 +376,7 @@ const Cart = ({
 
               <TouchableOpacity
                 activeOpacity={0.7}
-                className="border border-primary/50 bg-primary-tint rounded-xl px-4 py-2.5 flex-row items-center justify-between"
+                className="border border-primary/50 bg-primary-tint rounded-md px-4 py-2.5 flex-row items-center justify-between"
               >
                 <Text className="text-sm font-inter-semibold text-primary-dark">
                   Today, 4:00 PM – 5:00 PM
@@ -394,7 +394,7 @@ const Cart = ({
                   <View key={String(item.variation_id)}>
                     {idx > 0 && <View className="h-px bg-gray-100 mb-3" />}
                     <View className="flex-row items-center gap-3">
-                      <View className="w-16 h-16 rounded-xl bg-gray-50 overflow-hidden items-center justify-center">
+                      <View className="w-16 h-16 rounded-md bg-gray-50 overflow-hidden items-center justify-center">
                         <Image
                           source={{ uri: item.image }}
                           className="w-full h-full"
@@ -438,7 +438,7 @@ const Cart = ({
                           <Trash2 size={16} color="#EF4444" strokeWidth={2} />
                         </TouchableOpacity>
 
-                        <View className="flex-row items-center rounded-lg overflow-hidden bg-primary">
+                        <View className="flex-row items-center rounded-md overflow-hidden bg-primary">
                           <TouchableOpacity
                             onPress={() => handleRemove(item.variation_id)}
                             activeOpacity={0.7}
@@ -466,14 +466,14 @@ const Cart = ({
               </View>
             </View>
 
-            <View className="bg-white rounded-xl p-4">
+            <View className="bg-white rounded-md p-4">
               <Text className="text-sm font-semibold text-gray-900 mb-3">
                 Payment Through
               </Text>
               <View className="flex-row gap-2">
                 <TouchableOpacity
                   onPress={() => setPaymentMethod("COD")}
-                  className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-xl py-3 border ${
+                  className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-md py-3 border ${
                     paymentMethod === "COD"
                       ? "border-primary bg-primary-tint"
                       : "border-gray-200"
@@ -506,7 +506,7 @@ const Cart = ({
                 <TouchableOpacity
                   onPress={() => setPaymentMethod("KHALTI")}
                   activeOpacity={0.7}
-                  className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-xl py-3 border ${
+                  className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-md py-3 border ${
                     paymentMethod === "KHALTI"
                       ? "border-primary bg-primary-tint"
                       : "border-gray-200"
@@ -528,7 +528,7 @@ const Cart = ({
 
             <TouchableOpacity
               onPress={() => setPromoSheetVisible(true)}
-              className="bg-white rounded-xl px-4 py-3 flex-row items-center justify-between"
+              className="bg-white rounded-md px-4 py-3 flex-row items-center justify-between"
             >
               <View className="flex-row items-center gap-2">
                 <Tag size={16} color={appliedCoupon ? "#16A34A" : "#6B7280"} />
@@ -558,7 +558,7 @@ const Cart = ({
               </View>
             </TouchableOpacity>
 
-            <View className="bg-white rounded-xl p-4">
+            <View className="bg-white rounded-md p-4">
               <Text className="text-sm font-semibold text-gray-900 mb-4">
                 Payment Summary
               </Text>
@@ -635,7 +635,7 @@ const Cart = ({
               onPress={handleCheckout}
               disabled={isCheckoutOrderPending}
               activeOpacity={0.8}
-              className={`bg-primary py-3.5 rounded-lg shadow-sm ${
+              className={`bg-primary py-3.5 rounded-md shadow-sm ${
                 isCheckoutOrderPending ? "opacity-70" : ""
               }`}
             >

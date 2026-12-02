@@ -24,7 +24,7 @@ const CategoryCard = ({ item }: { item: CategoryType }) => {
       activeOpacity={0.7}
       className="w-[22%] items-center mb-5"
     >
-      <View className="aspect-square w-full bg-slate-50 rounded-xl p-2 mb-2 flex items-center justify-center">
+      <View className="aspect-square w-full bg-slate-50 rounded-md p-2 mb-2 flex items-center justify-center">
         <Image
           source={{ uri: item?.image }}
           className="w-full h-full"

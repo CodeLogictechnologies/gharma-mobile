@@ -125,7 +125,7 @@ export const PromoCodeSheet = ({
             </TouchableOpacity>
           </View>
 
-          <View className="flex-row items-center bg-gray-100 rounded-xl px-3 py-0.5">
+          <View className="flex-row items-center bg-gray-100 rounded-md px-3 py-0.5">
             <Tag size={18} color="#9CA3AF" />
             <TextInput
               placeholder="Enter promo code"
@@ -153,7 +153,7 @@ export const PromoCodeSheet = ({
             <TouchableOpacity
               onPress={() => bottomSheetRef.current?.close()}
               activeOpacity={0.8}
-              className="mt-4 bg-primary px-6 py-2.5 rounded-xl"
+              className="mt-4 bg-primary px-6 py-2.5 rounded-md"
             >
               <Text className="text-white text-sm font-semibold">Close</Text>
             </TouchableOpacity>
@@ -182,7 +182,7 @@ export const PromoCodeSheet = ({
               return (
                 <View
                   key={coupon.id}
-                  className={`border rounded-xl p-4 ${
+                  className={`border rounded-md p-4 ${
                     isApplied
                       ? "border-green-500 bg-green-50"
                       : "border-gray-200 bg-white"
@@ -230,7 +230,7 @@ export const PromoCodeSheet = ({
                       onPress={() => handleApply(coupon)}
                       disabled={isApplied}
                       activeOpacity={0.8}
-                      className={`px-4 py-2 rounded-lg ${
+                      className={`px-4 py-2 rounded-md ${
                         isApplied ? "bg-gray-200" : "bg-primary"
                       }`}
                     >
