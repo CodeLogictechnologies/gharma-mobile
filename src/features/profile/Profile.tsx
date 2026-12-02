@@ -30,12 +30,12 @@ import {
 import React, { useState } from "react";
 import {
   ActivityIndicator,
-  Alert,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { Dialog } from "heroui-native";
 import MenuItem from "./components/MenuItem";
 import {
   useDeleteAccount,
@@ -215,21 +215,7 @@ const Profile = () => {
   const { mutate: deleteAccount, isPending: isDeleting } = useDeleteAccount();
 
   const [localImage, setLocalImage] = useState<string>();
-
-  const confirmDeleteAccount = () => {
-    Alert.alert(
-      "Delete Account",
-      "Are you sure you want to delete your account? This action is permanent and all your data will be lost.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Delete",
-          style: "destructive",
-          onPress: () => deleteAccount(),
-        },
-      ],
-    );
-  };
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   const handleImageChange = (uri: string) => {
     if (!user || isUploading) return;
@@ -424,22 +410,67 @@ const Profile = () => {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={confirmDeleteAccount}
-            disabled={isDeleting}
+            onPress={() => setShowDeleteDialog(true)}
             activeOpacity={0.7}
             className="flex-row items-center justify-center border border-red-600 bg-red-50 rounded-md py-3 mt-3 mb-4"
           >
-            {isDeleting ? (
-              <ActivityIndicator size="small" color="#dc2626" />
-            ) : (
-              <Trash2 color="#dc2626" size={20} />
-            )}
+            <Trash2 color="#dc2626" size={20} />
             <Text className="text-red-600 font-bold text-md ml-2">
-              {isDeleting ? "Deleting..." : "Delete Account"}
+              Delete Account
             </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
+
+      <Dialog
+        isOpen={showDeleteDialog}
+        onOpenChange={() => setShowDeleteDialog(false)}
+      >
+        <Dialog.Portal>
+          <Dialog.Overlay className="bg-black/50" />
+          <Dialog.Content className="bg-white rounded-lg p-0 w-[90%] max-w-[340px] mx-auto overflow-hidden">
+            <View className="px-5 pt-5 pb-3">
+              <Text className="text-lg font-bold text-gray-900">
+                Delete Account?
+              </Text>
+            </View>
+
+            <View className="px-5 pb-5">
+              <Text className="text-sm text-gray-500 leading-5">
+                Are you sure you want to delete your account? This action is
+                permanent and all your data will be lost.
+              </Text>
+            </View>
+
+            <View className="flex-row border-t border-gray-100">
+              <TouchableOpacity
+                onPress={() => setShowDeleteDialog(false)}
+                activeOpacity={0.7}
+                className="flex-1 py-3.5 items-center justify-center border-r border-gray-100"
+              >
+                <Text className="text-sm font-semibold text-gray-600">
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => deleteAccount()}
+                disabled={isDeleting}
+                activeOpacity={0.7}
+                className="flex-1 py-3.5 items-center justify-center"
+              >
+                {isDeleting ? (
+                  <ActivityIndicator size="small" color="#dc2626" />
+                ) : (
+                  <Text className="text-sm font-semibold text-red-600">
+                    Delete
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog>
     </View>
   );
 };
