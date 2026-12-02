@@ -137,6 +137,7 @@ export const useHomeTabList = () => {
         method: "GET",
       }),
     select: (data) => {
+      if (!data) return data;
       const allTab = {
         id: "",
         tab_name: "All",

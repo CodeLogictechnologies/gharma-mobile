@@ -17,8 +17,9 @@ export const useRecentlyViewed = () => {
       return res;
     },
     getNextPageParam: (lastPage) => {
-      if (lastPage.pagination.has_more && lastPage.pagination.next_page) {
-        return lastPage.pagination.next_page;
+      const pagination = lastPage?.pagination;
+      if (pagination?.has_more && pagination?.next_page) {
+        return pagination.next_page;
       }
       return undefined;
     },

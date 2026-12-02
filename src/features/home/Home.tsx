@@ -116,15 +116,15 @@ export default function Home() {
   const flatRecommendationData = useMemo(
     () =>
       recommendationData?.pages.flatMap((page) =>
-        page.result.data
+        (page?.result?.data ?? [])
           .map((item) => {
             const raw = item as Record<string, any>;
             return {
               productid: raw.productid ?? raw.item_id ?? "",
               variationid: raw.variationid ?? raw.variation_id ?? "",
-              title: raw.title,
+              title: raw.title ?? "",
               images: raw.images ?? [],
-              price: raw.price,
+              price: raw.price ?? "0",
               price_before_discount:
                 raw.price_before_discount ?? raw.price ?? "0",
               price_after_discount:

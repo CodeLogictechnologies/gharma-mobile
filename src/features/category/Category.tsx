@@ -84,7 +84,7 @@ const Category = () => {
               ? Array.from({ length: 12 }).map((_, idx) => (
                   <CategorySkeleton key={idx} />
                 ))
-              : data?.categories.map((item) => (
+              : (data?.categories ?? []).map((item) => (
                   <CategoryCard key={item?.categoryid} item={item} />
                 ))}
           </View>

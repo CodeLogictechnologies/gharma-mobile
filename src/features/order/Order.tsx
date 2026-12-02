@@ -305,7 +305,7 @@ const Order = () => {
   } = useOrderHistoryList();
 
   const flatData = useMemo(
-    () => data?.pages.flatMap((page) => page.data) ?? [],
+    () => data?.pages.flatMap((page) => page?.data ?? []) ?? [],
     [data],
   );
 

@@ -42,7 +42,7 @@ const Favourite = () => {
   } = useGetFavouriteList();
 
   const favouriteList = useMemo(
-    () => data?.pages.flatMap((page) => page.favourite) ?? [],
+    () => data?.pages.flatMap((page) => page?.favourite ?? []) ?? [],
     [data],
   );
 

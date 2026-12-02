@@ -182,7 +182,7 @@ const SubCategories = () => {
                 ? Array.from({ length: 8 }).map((_, idx) => (
                     <SubCategorySkeleton key={idx} />
                   ))
-                : subcategory?.result.map((item) => {
+                : (subcategory?.result ?? []).map((item) => {
                     const isActive = activeSubCategoryTab === item.id;
                     return (
                       <TouchableOpacity

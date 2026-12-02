@@ -1,4 +1,4 @@
-import NetworkButton from "@/components/common/NetworkButton";
+import ErrorBoundary from "@/components/common/ErrorBoundary";
 import { useCustomerAddress } from "@/features/address/hooks";
 import { useAddressStore, useHasAddress } from "@/features/address/store";
 import "@/global.css";
@@ -9,11 +9,14 @@ import { useAuthStore } from "@/store/useAuth";
 import * as Location from "expo-location";
 import { router, Slot, SplashScreen, usePathname } from "expo-router";
 import { useEffect, useRef, useState } from "react";
+import { LogBox } from "react-native";
 import { startNetworkLogging } from "react-native-network-logger";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 startNetworkLogging();
 SplashScreen.preventAutoHideAsync();
+
+LogBox.ignoreLogs(["Possible Unhandled Promise Rejection"]);
 
 export default function RootLayout() {
   const authHydrated = useAuthStore((s) => s.hydrated);
@@ -70,13 +73,15 @@ export default function RootLayout() {
   if (!isHydrated) return null;
 
   return (
-    <AppProviders>
-      <AppNavigator
-        onReady={() => setNavigationReady(true)}
-        onRedirectHandled={() => setRedirectHandled(true)}
-      />
-      <NetworkButton />
-    </AppProviders>
+    <ErrorBoundary>
+      <AppProviders>
+        <AppNavigator
+          onReady={() => setNavigationReady(true)}
+          onRedirectHandled={() => setRedirectHandled(true)}
+        />
+        {/* <NetworkButton /> */}
+      </AppProviders>
+    </ErrorBoundary>
   );
 }
 
@@ -93,9 +98,9 @@ function AppNavigator({ onReady, onRedirectHandled }: AppNavigatorProps) {
   const token = useAuthStore((s) => s.token);
   const isLoggedIn = !!token;
 
-  const { data: apiRes, isLoading: apiLoading } = useCustomerAddress();
+  const { data: apiRes, isLoading: apiLoading, isError: apiError } = useCustomerAddress();
   const hasServerAddress =
-    isLoggedIn && !!apiRes?.address && apiRes.address.length > 0;
+    isLoggedIn && !apiError && !!apiRes?.address && apiRes.address.length > 0;
 
   const hasAddress = isLoggedIn ? hasServerAddress : hasLocalAddress;
   const isAuthPage = pathname.startsWith("/(auth)") || pathname === "/address";
@@ -132,7 +137,7 @@ function AppNavigator({ onReady, onRedirectHandled }: AppNavigatorProps) {
       return;
     }
 
-    if (isLoggedIn && apiLoading) return;
+    if (isLoggedIn && apiLoading && !apiError) return;
 
     const shouldRedirect = !hasAddress && pathname !== "/address";
 

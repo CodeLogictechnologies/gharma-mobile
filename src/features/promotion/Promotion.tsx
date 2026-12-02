@@ -39,7 +39,7 @@ export default function Promotion() {
 
   const products: ProductItem[] = useMemo(
     () =>
-      (data?.pages.flatMap((page) => page.result.data) ??
+      (data?.pages.flatMap((page) => page?.result?.data ?? []) ??
         []) as unknown as ProductItem[],
     [data],
   );

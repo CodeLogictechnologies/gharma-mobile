@@ -205,7 +205,7 @@ const ProductDetails = () => {
     if (product?.variationid) setSelectedVariant(product.variationid);
   }, [product?.variationid]);
 
-  const selectedVariationData = product?.variations.find(
+  const selectedVariationData = product?.variations?.find(
     (v) => v.variationid === selectedVariant,
   );
 
@@ -517,15 +517,15 @@ const ProductDetails = () => {
   const flatRecommendationProduct = useMemo(
     () =>
       RecommendationProduct?.pages.flatMap((page) =>
-        page.result.data
+        (page?.result?.data ?? [])
           .map((item) => {
             const raw = item as Record<string, any>;
             return {
               productid: raw.productid ?? raw.item_id ?? "",
               variationid: raw.variationid ?? raw.variation_id ?? "",
-              title: raw.title,
+              title: raw.title ?? "",
               images: raw.images ?? [],
-              price: raw.price,
+              price: raw.price ?? "0",
               discount_type: raw.discount_type ?? null,
               discount_value: raw.discount_value ?? null,
               discount_percentage: raw.discount_percentage ?? null,
@@ -551,7 +551,8 @@ const ProductDetails = () => {
   };
 
   const displayTitle = product?.title ?? paramTitle ?? "";
-  const currentImage = product?.images[activeIndex] ?? (imageUri as string);
+  const productImages = product?.images ?? [];
+  const currentImage = productImages[activeIndex] ?? (imageUri as string);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -630,7 +631,7 @@ const ProductDetails = () => {
               </Animated.View>
             )}
 
-            {product?.images ? (
+            {productImages.length > 0 ? (
               <Animated.View
                 style={[
                   { width, height: "100%", position: "absolute" },
@@ -640,7 +641,7 @@ const ProductDetails = () => {
               >
                 <FlatList
                   ref={flatListRef}
-                  data={product.images}
+                  data={productImages}
                   horizontal
                   pagingEnabled
                   showsHorizontalScrollIndicator={false}
@@ -670,7 +671,7 @@ const ProductDetails = () => {
                   )}
                 />
                 <View className="flex-row justify-center absolute bottom-4 w-full gap-2">
-                  {product.images.map((_, index) => (
+                  {productImages.map((_, index) => (
                     <TouchableOpacity
                       key={index}
                       onPress={() => {
@@ -724,7 +725,7 @@ const ProductDetails = () => {
                   showsHorizontalScrollIndicator={false}
                   className="py-4"
                 >
-                  {product.variations.map((item, index) => {
+                  {(product.variations ?? []).map((item, index) => {
                     const varId = item?.variationid;
                     const isSelected = varId === selectedVariant;
                     return (
@@ -896,10 +897,10 @@ const ProductDetails = () => {
           )}
         </SafeAreaView>
 
-        {product && (
+        {product && productImages.length > 0 && (
           <ImageViewerModal
             visible={viewerVisible}
-            images={product.images}
+            images={productImages}
             index={viewerIndex}
             onClose={() => setViewerVisible(false)}
           />

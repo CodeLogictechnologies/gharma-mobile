@@ -91,7 +91,7 @@ const ProductSearch = () => {
               </View>
             )}
           <View className="flex-row flex-wrap gap-2 mt-2">
-            {searchedWords?.recommendations.map((item, index) => (
+            {(searchedWords?.recommendations ?? []).map((item, index) => (
               <TouchableOpacity
                 key={index}
                 onPress={() => setSearch(item.text)}
@@ -117,14 +117,14 @@ const ProductSearch = () => {
             You might Like
           </Text>
           <ProductGrid
-            products={RecommendationProduct?.result?.data || []}
+            products={
+              RecommendationProduct?.pages?.flatMap(
+                (page) => page?.result?.data ?? [],
+              ) ?? []
+            }
             numColumns={3}
             isLoading={isRecommendationPending}
-            onAddToCart={() => {
-              console.log("");
-            }}
-            // onEndReached={fetchNextPage}
-            // ListHeaderComponent={<SortFilterBar />}
+            onAddToCart={() => {}}
           />
         </>
       )}

@@ -24,8 +24,8 @@ export const usePromotionItems = ({
         params: { page: pageParam, per_page: PER_PAGE },
       }),
     getNextPageParam: (lastPage) => {
-      const { pagination } = lastPage.result;
-      return pagination.has_more ? pagination.current_page + 1 : undefined;
+      const pagination = lastPage?.result?.pagination;
+      return pagination?.has_more ? pagination.current_page + 1 : undefined;
     },
   });
 };
