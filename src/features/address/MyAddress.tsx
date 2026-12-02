@@ -118,7 +118,9 @@ export default function MyAddress() {
         selectApiAddress(id);
         selectAddress(id);
       }
-      router.back();
+      router.canGoBack()
+        ? router.back()
+        : router.replace("/(app)/(tabs)/(home)");
     },
     [isLoggedIn, selectApiAddress, selectAddress],
   );
@@ -133,7 +135,11 @@ export default function MyAddress() {
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-2">
               <TouchableOpacity
-                onPress={() => router.back()}
+                onPress={() =>
+                  router.canGoBack()
+                    ? router.back()
+                    : router.replace("/(app)/(tabs)/(home)")
+                }
                 activeOpacity={0.7}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >

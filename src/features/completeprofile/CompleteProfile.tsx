@@ -1,7 +1,8 @@
-import { FormDocumentImagePicker } from "@/components/common/FormImagePicker";
 import FormInput from "@/components/common/FormInput";
+import { FormDocumentImagePicker } from "@/components/common/FormImagePicker";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Clock } from "lucide-react-native";
+import { useRouter } from "expo-router";
+import { ChevronLeft, Clock } from "lucide-react-native";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
@@ -28,6 +29,8 @@ const defaultValues: CompleteProfileFormData = {
 };
 
 const CompleteProfile = () => {
+  const router = useRouter();
+
   const {
     control,
     handleSubmit,
@@ -44,17 +47,32 @@ const CompleteProfile = () => {
   };
 
   return (
-    <KeyboardAwareScrollView
-      bottomOffset={100}
-      contentContainerStyle={{ flexGrow: 1 }}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
-      className="bg-white"
-    >
-      <View className="flex-1 px-5 pt-6 pb-10">
-        <Text className="text-[22px] font-medium text-center text-gray-900">
+    <View className="flex-1 bg-white">
+      <View className="flex-row items-center px-4 py-3 border-b border-slate-100">
+        <TouchableOpacity
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(app)/(tabs)/(home)")
+          }
+          activeOpacity={0.7}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          className="w-8 h-8 items-center justify-center"
+        >
+          <ChevronLeft size={22} color="#1f2937" strokeWidth={2.5} />
+        </TouchableOpacity>
+        <Text className="flex-1 text-center text-base font-inter-bold text-slate-900 mr-8">
           Complete Your Profile
         </Text>
+      </View>
+
+      <KeyboardAwareScrollView
+        bottomOffset={100}
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View className="flex-1 px-5 pt-4 pb-10">
         <Text className="text-sm text-center text-gray-500 mt-1.5 mb-4">
           Add your business details to start placing orders.
         </Text>
@@ -130,6 +148,7 @@ const CompleteProfile = () => {
         </TouchableOpacity>
       </View>
     </KeyboardAwareScrollView>
+    </View>
   );
 };
 

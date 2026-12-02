@@ -83,7 +83,7 @@ const RefundReturnPolicy = () => {
   return (
     <View className="flex-1 bg-white">
       <View className=" p-4 flex-row justify-between items-center border-b border-gray-200">
-        <TouchableOpacity onPress={() => router.back()} className="p-1">
+        <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace("/(app)/(tabs)/(home)")} className="p-1">
           <ArrowLeft size={20} />
         </TouchableOpacity>
         <Text className="text-lg font-bold "> Return & Refund Policy</Text>

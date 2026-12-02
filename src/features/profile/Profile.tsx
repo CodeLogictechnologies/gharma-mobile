@@ -138,7 +138,11 @@ const GuestProfile = () => (
     <View className="px-4 py-1">
       <View className="flex-row justify-between items-center py-3">
         <TouchableOpacity
-          onPress={() => router.back()}
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(app)/(tabs)/(home)")
+          }
           className="p-0.5 border-black border rounded-full"
         >
           <ChevronLeft color="black" size={14} />
@@ -237,7 +241,11 @@ const Profile = () => {
       <View className="px-4 py-1">
         <View className="flex-row items-center py-3 relative">
           <TouchableOpacity
-            onPress={() => router.back()}
+            onPress={() =>
+              router.canGoBack()
+                ? router.back()
+                : router.replace("/(app)/(tabs)/(home)")
+            }
             className="p-0.5 border-black border rounded-full absolute left-0 z-10"
           >
             <ChevronLeft color="black" size={14} />

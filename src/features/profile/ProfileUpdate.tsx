@@ -146,7 +146,11 @@ const ProfileUpdate = () => {
         className="flex-row items-center px-4 pb-3 border-b border-slate-100"
       >
         <TouchableOpacity
-          onPress={() => router.back()}
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(app)/(tabs)/profile")
+          }
           activeOpacity={0.7}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           accessibilityRole="button"

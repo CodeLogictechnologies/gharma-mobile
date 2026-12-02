@@ -134,7 +134,11 @@ const MorePage = () => {
             <TouchableOpacity
               className="w-10 h-10 items-center justify-center"
               activeOpacity={0.7}
-              onPress={() => router.back()}
+              onPress={() =>
+                router.canGoBack()
+                  ? router.back()
+                  : router.replace("/(app)/(tabs)/(home)")
+              }
             >
               <ChevronLeft size={22} color="#0f172a" strokeWidth={2} />
             </TouchableOpacity>

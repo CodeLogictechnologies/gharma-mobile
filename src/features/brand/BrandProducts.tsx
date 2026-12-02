@@ -63,7 +63,11 @@ const BrandProducts = () => {
       <View className="bg-white px-4 pt-3 pb-2 flex-row justify-between items-center">
         <View className="flex-row items-center flex-1">
           <TouchableOpacity
-            onPress={() => router.back()}
+            onPress={() =>
+              router.canGoBack()
+                ? router.back()
+                : router.replace("/(app)/(tabs)/(home)")
+            }
             activeOpacity={0.7}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             className="p-1 mr-2"

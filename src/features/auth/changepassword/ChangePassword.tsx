@@ -1,5 +1,7 @@
 import FormInput from "@/components/common/FormInput";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useRouter } from "expo-router";
+import { ChevronLeft } from "lucide-react-native";
 import React from "react";
 import { useForm } from "react-hook-form";
 import {
@@ -29,6 +31,8 @@ const changePasswordSchema = yup.object({
 export type ChangePasswordFormData = yup.InferType<typeof changePasswordSchema>;
 
 const ChangePassword = () => {
+  const router = useRouter();
+
   const {
     control,
     handleSubmit,
@@ -54,14 +58,29 @@ const ChangePassword = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       className="flex-1 bg-white"
     >
+      <View className="flex-row items-center px-4 py-3 border-b border-slate-100">
+        <TouchableOpacity
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(app)/(tabs)/profile")
+          }
+          activeOpacity={0.7}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          className="w-8 h-8 items-center justify-center"
+        >
+          <ChevronLeft size={22} color="#1f2937" strokeWidth={2.5} />
+        </TouchableOpacity>
+        <Text className="flex-1 text-center text-base font-inter-bold text-slate-900 mr-8">
+          Change Password
+        </Text>
+      </View>
+
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
       >
-        <View className="flex-1 px-6 pt-10 pb-8 justify-start">
-          <Text className="text-3xl font-bold text-gray-800 mb-2">
-            Change Password
-          </Text>
+        <View className="flex-1 px-6 pt-6 pb-8 justify-start">
           <Text className="text-sm text-gray-500 mb-8">
             Please enter your current password and choose a new one.
           </Text>

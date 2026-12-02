@@ -49,7 +49,10 @@ import Animated, {
   withDelay,
   withTiming,
 } from "react-native-reanimated";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import ImageViewerModal from "./components/ImageViewer";
 
 const { width } = Dimensions.get("window");
@@ -164,6 +167,7 @@ const FallbackGallery = ({
 );
 
 const ProductDetails = () => {
+  const insets = useSafeAreaInsets();
   const lottieRef = useRef<LottieView>(null);
   const router = useRouter();
   const {
@@ -561,7 +565,7 @@ const ProductDetails = () => {
 
         <Animated.View
           style={[
-            { position: "absolute", top: 0, left: 0, right: 0, zIndex: 100 },
+            { position: "absolute", top: 0, left: 0, right: 0, zIndex: 100, paddingTop: insets.top },
             headerStyle,
           ]}
         >

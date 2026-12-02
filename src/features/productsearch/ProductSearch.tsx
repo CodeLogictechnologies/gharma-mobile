@@ -50,7 +50,11 @@ const ProductSearch = () => {
       <View className="flex-row items-center h-11 border border-primary/50 rounded-xl bg-white shadow-sm">
         <TouchableOpacity
           className="w-10 h-10 items-center justify-center"
-          onPress={() => router.back()}
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(app)/(tabs)/(home)")
+          }
         >
           <ChevronLeft size={22} color="black" strokeWidth={2} />
         </TouchableOpacity>

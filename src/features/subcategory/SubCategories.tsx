@@ -101,7 +101,7 @@ const SubCategories = () => {
     <View className="flex-1 bg-white">
       <View className="bg-white px-4 pt-3 pb-2 flex-row justify-between items-center">
         <View className="flex-row items-center flex-1">
-          <TouchableOpacity onPress={() => router.back()} className="p-1 mr-2">
+          <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace("/(app)/(tabs)/(home)")} className="p-1 mr-2">
             <ArrowLeft size={20} />
           </TouchableOpacity>
           <View>

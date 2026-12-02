@@ -327,7 +327,11 @@ export default function AddressScreen() {
     >
       <View className="flex-row items-center px-4 pt-2 pb-3 bg-white border-b border-gray-100 z-10">
         <TouchableOpacity
-          onPress={() => router.back()}
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(app)/(tabs)/(home)")
+          }
           activeOpacity={0.7}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           className="p-1 mr-2"

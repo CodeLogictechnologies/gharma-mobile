@@ -49,7 +49,11 @@ const Header = ({
   <View className="bg-white p-4 flex-row justify-between items-center border-b border-slate-100">
     {showBack ? (
       <TouchableOpacity
-        onPress={() => router.back()}
+        onPress={() =>
+          router.canGoBack()
+            ? router.back()
+            : router.replace("/(app)/(tabs)/(home)")
+        }
         activeOpacity={0.7}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         className="p-1"
