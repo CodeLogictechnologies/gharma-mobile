@@ -9,25 +9,17 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
+import Banner1 from "~/assets/images/dummy/super-sale-promotional-banner-promo-600nw-2570295095.webp";
+import Banner2 from "~/assets/images/dummy/c240b5d24e6161f2a4a3619da5307f7b.jpg";
+import Banner3 from "~/assets/images/dummy/big-sale-banner-design-with-red-background-for-shopping-day-promotion-online-shopping-special-offer-coupons-vouchers-banner-templates-websites-social-media-advertising-vector.jpg";
+
 const { width } = Dimensions.get("window");
 const ITEM_WIDTH = width - 32;
 
 const banners = [
-  {
-    id: "1",
-    image:
-      "https://www.shutterstock.com/image-vector/super-sale-promotional-banner-promo-600nw-2570295095.jpg",
-  },
-  {
-    id: "2",
-    image:
-      "https://i.pinimg.com/736x/c2/40/b5/c240b5d24e6161f2a4a3619da5307f7b.jpg",
-  },
-  {
-    id: "3",
-    image:
-      "https://static.vecteezy.com/system/resources/previews/053/448/156/non_2x/big-sale-banner-design-with-red-background-for-shopping-day-promotion-online-shopping-special-offer-coupons-vouchers-banner-templates-websites-social-media-advertising-vector.jpg",
-  },
+  { id: "1", image: Banner1 },
+  { id: "2", image: Banner2 },
+  { id: "3", image: Banner3 },
 ];
 
 const HomePageBanner = () => {
@@ -75,7 +67,7 @@ const HomePageBanner = () => {
         renderItem={({ item }) => (
           <View style={{ width: ITEM_WIDTH }} className="h-48 px-1">
             <Image
-              source={{ uri: item.image }}
+              source={item.image}
               className="h-full w-full rounded-md"
               resizeMode="cover"
             />

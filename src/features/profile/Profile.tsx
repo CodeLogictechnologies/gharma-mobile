@@ -122,11 +122,11 @@ const menuSections = [
     //   title: "Terms Of Services",
     //   onPress: () => console.log("Press"),
     // },
-    // {
-    //   icon: ShieldCheck,
-    //   title: "Privacy Policy",
-    //   onPress: () => console.log("Press"),
-    // },
+    {
+      icon: ShieldCheck,
+      title: "Privacy Policy",
+      onPress: () => router.navigate("/privacypolicy"),
+    },
     // {
     //   icon: RefreshCcw,
     //   title: "Check For Updates",

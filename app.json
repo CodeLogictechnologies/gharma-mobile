@@ -45,7 +45,7 @@
         "expo-build-properties",
         {
           "android": {
-            "usesCleartextTraffic": true,
+            "usesCleartextTraffic": false,
             "extraAndroidManifestAttributes": {
               "tools:replace": "android:theme,android:enableOnBackInvokedCallback"
             }
@@ -55,9 +55,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
-          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone",
-          "recordAudioAndroid": true,
+          "cameraPermission": "Allow camera access to scan barcodes and take photos.",
+          "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
       ],
