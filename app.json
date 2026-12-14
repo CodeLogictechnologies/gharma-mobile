@@ -97,7 +97,9 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location.",
+          "locationAlwaysAndWhenInUsePermission": "Allow location access to find shops near you and check delivery zones.",
+          "locationAlwaysPermission": "Allow background location to notify you about nearby shops and offers.",
+          "locationWhenInUsePermission": "Allow location access to find shops near you and check delivery zones.",
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true
         }

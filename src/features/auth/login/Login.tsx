@@ -14,6 +14,7 @@ import { useForm } from "react-hook-form";
 import {
   ActivityIndicator,
   Image,
+  Platform,
   Text,
   TouchableOpacity,
   View,
@@ -434,24 +435,28 @@ const Login = () => {
             )}
           </TouchableOpacity>
 
-          <View className="flex-row items-center mb-6">
-            <View className="flex-1 h-px bg-gray-300" />
-            <Text className="mx-4 text-gray-400">or</Text>
-            <View className="flex-1 h-px bg-gray-300" />
-          </View>
+          {Platform.OS === "android" && (
+            <>
+              <View className="flex-row items-center mb-6">
+                <View className="flex-1 h-px bg-gray-300" />
+                <Text className="mx-4 text-gray-400">or</Text>
+                <View className="flex-1 h-px bg-gray-300" />
+              </View>
 
-          <View className="flex-row items-center justify-center mb-6 gap-10">
-            <TouchableOpacity
-              onPress={handleGoogleLogin}
-              disabled={isGoogleLoading}
-            >
-              {isGoogleLoading ? (
-                <ActivityIndicator size="small" color="#000" />
-              ) : (
-                <GoogleIcon size={40} />
-              )}
-            </TouchableOpacity>
-          </View>
+              <View className="flex-row items-center justify-center mb-6 gap-10">
+                <TouchableOpacity
+                  onPress={handleGoogleLogin}
+                  disabled={isGoogleLoading}
+                >
+                  {isGoogleLoading ? (
+                    <ActivityIndicator size="small" color="#000" />
+                  ) : (
+                    <GoogleIcon size={40} />
+                  )}
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
 
           <View className="flex-row justify-center">
             <Text className="text-gray-600">Don't Have Account? </Text>
