@@ -29,6 +29,8 @@ yarn-error.*
 
 #env
 .env
+keystore.properties
+configs/keystore.properties
 
 # macOS
 .DS_Store

@@ -107,6 +107,7 @@
       "expo-secure-store",
       ["./configs/withMaterialTheme.js"],
       ["./configs/withManifestFixes.js"],
+      ["./configs/withSigningConfig.js"],
       [
         "expo-notifications",
         {
